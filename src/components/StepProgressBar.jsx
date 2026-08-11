@@ -34,7 +34,7 @@ export const StepProgressBar = ({ currentStep, setStep }) => {
               onClick={() => isClickable && setStep(step.number)}
             >
               <div 
-                className={`w-9 h-9 rounded-full flex items-center justify-center font-mono font-bold text-sm transition-all duration-300 ${
+                className={`w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center font-mono font-bold text-xs sm:text-sm transition-all duration-300 ${
                   isCompleted 
                     ? 'bg-[#00FF7F] text-slate-950 shadow-md shadow-[#00FF7F]/40' 
                     : isCurrent 
@@ -42,9 +42,9 @@ export const StepProgressBar = ({ currentStep, setStep }) => {
                       : 'bg-[#121826] border border-slate-700 text-slate-500'
                 }`}
               >
-                {isCompleted ? <Check className="w-5 h-5 stroke-[3]" /> : step.number}
+                {isCompleted ? <Check className="w-4 h-4 sm:w-5 sm:h-5 stroke-[3]" /> : step.number}
               </div>
-              <span className={`text-[11px] font-semibold mt-2 transition-colors ${
+              <span className={`text-[10px] sm:text-[11px] font-semibold mt-1.5 transition-colors tracking-tight text-center ${
                 isCurrent ? 'text-[#00FF7F]' : isCompleted ? 'text-slate-200' : 'text-slate-500'
               }`}>
                 {step.label}

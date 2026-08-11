@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { ArrowLeft, ArrowRight, Wallet, AlertCircle, CheckCircle, Clipboard } from 'lucide-react';
 import { motion } from 'framer-motion';
+import { CryptoIcon } from './LiveClaimsSidebar';
 
 export const Step3AddressInput = ({
   selectedCrypto,
@@ -97,18 +98,24 @@ export const Step3AddressInput = ({
         </p>
       </div>
 
-      {/* Summary Badge */}
-      <div className="p-4 rounded-xl bg-slate-900/80 border border-slate-800 flex items-center justify-between">
-        <div className="flex items-center gap-3">
-          <img src={selectedCrypto.logoUrl} alt={selectedCrypto.name} className="w-8 h-8 object-contain" />
-          <div>
-            <div className="text-xs text-slate-400">Selected Reward</div>
-            <div className="font-display font-bold text-white text-sm">{selectedCrypto.name} ({selectedCrypto.approxValue})</div>
+      {/* Summary Badge - Fully Mobile Responsive */}
+      <div className="p-3.5 sm:p-4 rounded-xl bg-slate-900/90 border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-lg">
+        <div className="flex items-center gap-3 min-w-0">
+          <div className="w-9 h-9 rounded-lg bg-slate-800/90 p-1.5 flex items-center justify-center border border-slate-700/60 flex-shrink-0">
+            <CryptoIcon symbol={selectedCrypto.symbol} className="w-full h-full" />
+          </div>
+          <div className="min-w-0">
+            <div className="text-[11px] text-slate-400 uppercase font-semibold tracking-wider">Selected Reward</div>
+            <div className="font-display font-bold text-white text-sm sm:text-base truncate">
+              {selectedCrypto.name} <span className="text-slate-400 font-normal text-xs">({selectedCrypto.approxValue})</span>
+            </div>
           </div>
         </div>
-        <div className="text-right">
-          <div className="text-[10px] uppercase font-bold text-slate-400">Network</div>
-          <div className="font-mono font-bold text-xs text-[#00FF7F]">{selectedNetwork}</div>
+        <div className="flex sm:flex-col items-center sm:items-end justify-between border-t border-slate-800/80 sm:border-t-0 pt-2.5 sm:pt-0">
+          <div className="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Network</div>
+          <div className="font-mono font-bold text-xs text-[#00FF7F] bg-[#00FF7F]/10 border border-[#00FF7F]/30 px-2.5 py-1 rounded-lg">
+            {selectedNetwork}
+          </div>
         </div>
       </div>
 

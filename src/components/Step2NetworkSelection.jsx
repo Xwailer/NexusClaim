@@ -58,12 +58,12 @@ export const Step2NetworkSelection = ({
                   <Network className="w-6 h-6" />
                 </div>
                 <div>
-                  <div className="flex items-center gap-2">
-                    <h4 className="font-display font-bold text-base text-white group-hover:text-[#00FF7F] transition-colors">
+                  <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                    <h4 className="font-display font-bold text-sm sm:text-base text-white group-hover:text-[#00FF7F] transition-colors">
                       {net.name}
                     </h4>
                     {net.tag && (
-                      <span className="px-2 py-0.5 text-[10px] font-mono font-bold uppercase rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                      <span className="px-2 py-0.5 text-[9px] sm:text-[10px] font-mono font-bold uppercase rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 flex-shrink-0">
                         {net.tag}
                       </span>
                     )}

@@ -3,57 +3,54 @@ import { INITIAL_LIVE_CLAIMS } from '../data/cryptoData';
 import { ShieldCheck, ArrowUpRight, ChevronUp, X, Activity } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
-const CRYPTO_LOGOS = {
-  BTC: 'https://cryptologos.cc/logos/bitcoin-btc-logo.svg?v=035',
-  ETH: 'https://cryptologos.cc/logos/ethereum-eth-logo.svg?v=035',
-  SOL: 'https://cryptologos.cc/logos/solana-sol-logo.svg?v=035',
-  USDT: 'https://cryptologos.cc/logos/tether-usdt-logo.svg?v=035',
-};
+/** Pure Inline SVG Components for 100% Reliable Render on Every Mobile Device */
+const BitcoinSvg = ({ className = "w-4 h-4" }) => (
+  <svg viewBox="0 0 32 32" className={`flex-shrink-0 inline-block ${className}`} fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="16" cy="16" r="16" fill="#F7931A"/>
+    <path fillRule="evenodd" clipRule="evenodd" d="M22.68 13.56c.32-2.14-1.31-3.29-3.54-4.06l.72-2.9-1.77-.44-.7 2.82c-.47-.12-.95-.23-1.42-.34l.71-2.84-1.77-.44-.73 2.9c-.38-.09-.76-.17-1.13-.26l-2.44-.61-.47 1.89s1.31.3 1.28.32c.72.18.85.65.83 1.03l-.83 3.33c.05.01.11.03.18.06l-.18-.04-1.16 4.66c-.09.22-.31.55-.82.42.02.03-1.28-.32-1.28-.32l-.88 2.03 2.3.57c.43.11.85.22 1.27.32l-.74 2.97 1.77.44.73-2.92c.48.13.95.25 1.41.36l-.72 2.91 1.77.44.74-2.96c3.02.57 5.29.34 6.25-2.39.77-2.19-.04-3.46-1.62-4.28 1.15-.27 2.02-1.02 2.25-2.58zm-4.03 5.63c-.55 2.21-4.26 1.01-5.46.72l.97-3.91c1.2.3 5.06.9 4.49 3.19zm.55-5.66c-.5 2.01-3.6.99-4.6.74l.88-3.54c1 .25 4.23.72 3.72 2.8s-.01.01 0 0z" fill="#FFF"/>
+  </svg>
+);
 
-const CRYPTO_FALLBACK_PNG = {
-  BTC: 'https://raw.githubusercontent.com/spothq/cryptocurrency-icons/master/128/color/btc.png',
-  ETH: 'https://raw.githubusercontent.com/spothq/cryptocurrency-icons/master/128/color/eth.png',
-  SOL: 'https://raw.githubusercontent.com/spothq/cryptocurrency-icons/master/128/color/sol.png',
-  USDT: 'https://raw.githubusercontent.com/spothq/cryptocurrency-icons/master/128/color/usdt.png',
-};
+const EthereumSvg = ({ className = "w-4 h-4" }) => (
+  <svg viewBox="0 0 32 32" className={`flex-shrink-0 inline-block ${className}`} fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="16" cy="16" r="16" fill="#627EEA"/>
+    <path d="M16.498 4v8.87l7.497 3.35z" fill="#FFF" fillOpacity=".6"/>
+    <path d="M16.498 4L9 16.22l7.498-3.35z" fill="#FFF"/>
+    <path d="M16.498 21.968v6.027L24 17.616z" fill="#FFF" fillOpacity=".6"/>
+    <path d="M16.498 27.995v-6.028L9 17.616z" fill="#FFF"/>
+    <path d="M16.498 20.573l7.497-4.353-7.497-3.348z" fill="#FFF" fillOpacity=".2"/>
+    <path d="M9 16.22l7.498 4.353v-7.701z" fill="#FFF" fillOpacity=".6"/>
+  </svg>
+);
 
-const CRYPTO_BADGE_COLORS = {
-  BTC: '#F7931A',
-  ETH: '#627EEA',
-  SOL: '#14F195',
-  USDT: '#26A17B',
-};
+const SolanaSvg = ({ className = "w-4 h-4" }) => (
+  <svg viewBox="0 0 32 32" className={`flex-shrink-0 inline-block ${className}`} fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="16" cy="16" r="16" fill="#14F195"/>
+    <path d="M9.8 20.9a.4.4 0 01.3-.1h12.5a.3.3 0 01.2.5l-2.4 2.4a.4.4 0 01-.3.1H7.6a.3.3 0 01-.2-.5l2.4-2.4zm0-9.8a.4.4 0 01.3-.1h12.5a.3.3 0 01.2.5l-2.4 2.4a.4.4 0 01-.3.1H7.6a.3.3 0 01-.2-.5l2.4-2.4zm12.6 4.9a.4.4 0 00-.3-.1H9.6a.3.3 0 00-.2.5l2.4 2.4a.4.4 0 00.3.1h12.5a.3.3 0 00.2-.5l-2.4-2.4z" fill="#000"/>
+  </svg>
+);
 
-/** Fail-safe Crypto Icon component that NEVER fails to render on any mobile device */
-const CryptoIcon = ({ symbol, className = "w-4 h-4" }) => {
-  const [src, setSrc] = useState(CRYPTO_LOGOS[symbol] || CRYPTO_FALLBACK_PNG[symbol]);
-  const [hasError, setHasError] = useState(false);
+const TetherSvg = ({ className = "w-4 h-4" }) => (
+  <svg viewBox="0 0 32 32" className={`flex-shrink-0 inline-block ${className}`} fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="16" cy="16" r="16" fill="#26A17B"/>
+    <path d="M17.922 17.383c-.11.008-.68.044-1.922.044-1.07 0-1.742-.034-1.933-.044v-2.316h3.855v2.316zm-1.922-8.528c3.275 0 5.485.42 5.485.938 0 .425-1.503.784-3.856.903v2.85h3.856v2.316h-3.856v6.417h-3.414v-6.417H10.36v-2.316h3.856v-2.85c-2.353-.119-3.856-.478-3.856-.903 0-.518 2.21-.938 5.485-.938z" fill="#FFF"/>
+  </svg>
+);
 
-  if (hasError) {
-    return (
-      <span 
-        className={`inline-flex items-center justify-center rounded-full text-[9px] font-bold text-black flex-shrink-0 ${className}`} 
-        style={{ backgroundColor: CRYPTO_BADGE_COLORS[symbol] || '#00FF7F' }}
-      >
-        {symbol ? symbol[0] : 'C'}
-      </span>
-    );
+/** Zero-network inline SVG CryptoIcon component that NEVER disappears or flickers on any device */
+export const CryptoIcon = ({ symbol, className = "w-4 h-4" }) => {
+  switch (symbol) {
+    case 'BTC':
+      return <BitcoinSvg className={className} />;
+    case 'ETH':
+      return <EthereumSvg className={className} />;
+    case 'SOL':
+      return <SolanaSvg className={className} />;
+    case 'USDT':
+      return <TetherSvg className={className} />;
+    default:
+      return <BitcoinSvg className={className} />;
   }
-
-  return (
-    <img 
-      src={src} 
-      alt={symbol} 
-      className={`object-contain flex-shrink-0 inline-block ${className}`}
-      onError={() => {
-        if (src !== CRYPTO_FALLBACK_PNG[symbol]) {
-          setSrc(CRYPTO_FALLBACK_PNG[symbol]);
-        } else {
-          setHasError(true);
-        }
-      }}
-    />
-  );
 };
 
 const RANDOM_COUNTRIES = ['🇺🇸 US', '🇩🇪 DE', '🇯🇵 JP', '🇬🇧 UK', '🇫🇷 FR', '🇧🇷 BR', '🇨🇦 CA', '🇦🇺 AU', '🇪🇸 ES', '🇳🇱 NL'];

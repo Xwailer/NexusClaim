@@ -126,8 +126,8 @@ export const Step4MonetizationBarrier = ({
       </div>
 
       {/* COMPACT HORIZONTAL 5-STEP PROGRESS TRACKER */}
-      <div className="rounded-2xl p-4 bg-[#0f1420] border border-slate-800/90 shadow-lg space-y-3">
-        <div className="text-xs font-mono uppercase font-bold text-slate-400 flex items-center justify-between">
+      <div className="rounded-2xl p-3.5 sm:p-4 bg-[#0f1420] border border-slate-800/90 shadow-lg space-y-3">
+        <div className="text-xs font-mono uppercase font-bold text-slate-400 flex flex-wrap items-center justify-between gap-2">
           <span className="flex items-center gap-2 text-white">
             <Eye className="w-4 h-4 text-[#00FF7F]" />
             <span>Ad Verification Progress</span>
@@ -141,28 +141,31 @@ export const Step4MonetizationBarrier = ({
           </span>
         </div>
 
-        {/* Sleek Horizontal Stepper */}
-        <div className="grid grid-cols-5 gap-1.5 sm:gap-2">
+        {/* Sleek Centered Horizontal Stepper */}
+        <div className="grid grid-cols-5 gap-1 sm:gap-2">
           {[1, 2, 3, 4, 5].map((stepNum) => {
             const isStepDone = completedStepsCount >= stepNum;
             return (
               <div 
                 key={stepNum}
-                className={`p-2.5 rounded-xl border text-center transition-all duration-200 flex flex-col items-center justify-center gap-1 ${
+                className={`py-2 px-1 sm:p-2.5 rounded-xl border text-center transition-all duration-200 flex flex-col items-center justify-center gap-1 ${
                   isStepDone
                     ? 'bg-[#00FF7F]/15 border-[#00FF7F]/50 text-[#00FF7F]'
-                    : 'bg-slate-900/90 border-slate-800 text-slate-400'
+                    : 'bg-slate-900/90 border-slate-800/90 text-slate-400'
                 }`}
               >
-                <div className={`w-5 h-5 rounded-full flex items-center justify-center font-mono font-bold text-[11px] ${
-                  isStepDone ? 'bg-[#00FF7F] text-slate-950' : 'bg-slate-800 text-slate-400 border border-slate-700'
+                <div className={`w-6 h-6 sm:w-7 sm:h-7 rounded-full flex items-center justify-center font-mono font-bold text-xs ${
+                  isStepDone 
+                    ? 'bg-[#00FF7F] text-slate-950 shadow-md shadow-[#00FF7F]/30' 
+                    : 'bg-slate-800 text-slate-400 border border-slate-700'
                 }`}>
                   {isStepDone ? '✓' : stepNum}
                 </div>
-                <span className="font-mono text-[10px] font-bold uppercase truncate w-full">
-                  {isStepDone ? 'DONE' : `PAGE ${stepNum}`}
+                <span className="font-mono text-[9px] sm:text-[11px] font-bold uppercase tracking-tight text-center w-full truncate">
+                  <span className="inline sm:hidden">{isStepDone ? 'DONE' : `P${stepNum}`}</span>
+                  <span className="hidden sm:inline">{isStepDone ? 'DONE' : `PAGE ${stepNum}`}</span>
                 </span>
-                <span className="text-[9px] text-slate-500 font-mono hidden sm:inline">30s</span>
+                <span className="text-[9px] text-slate-500 font-mono hidden sm:block">30s</span>
               </div>
             );
           })}
