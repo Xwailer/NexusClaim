@@ -4,10 +4,56 @@ import { ShieldCheck, ArrowUpRight, ChevronUp, X, Activity } from 'lucide-react'
 import { motion, AnimatePresence } from 'framer-motion';
 
 const CRYPTO_LOGOS = {
+  BTC: 'https://cryptologos.cc/logos/bitcoin-btc-logo.svg?v=035',
+  ETH: 'https://cryptologos.cc/logos/ethereum-eth-logo.svg?v=035',
+  SOL: 'https://cryptologos.cc/logos/solana-sol-logo.svg?v=035',
+  USDT: 'https://cryptologos.cc/logos/tether-usdt-logo.svg?v=035',
+};
+
+const CRYPTO_FALLBACK_PNG = {
   BTC: 'https://raw.githubusercontent.com/spothq/cryptocurrency-icons/master/128/color/btc.png',
   ETH: 'https://raw.githubusercontent.com/spothq/cryptocurrency-icons/master/128/color/eth.png',
   SOL: 'https://raw.githubusercontent.com/spothq/cryptocurrency-icons/master/128/color/sol.png',
   USDT: 'https://raw.githubusercontent.com/spothq/cryptocurrency-icons/master/128/color/usdt.png',
+};
+
+const CRYPTO_BADGE_COLORS = {
+  BTC: '#F7931A',
+  ETH: '#627EEA',
+  SOL: '#14F195',
+  USDT: '#26A17B',
+};
+
+/** Fail-safe Crypto Icon component that NEVER fails to render on any mobile device */
+const CryptoIcon = ({ symbol, className = "w-4 h-4" }) => {
+  const [src, setSrc] = useState(CRYPTO_LOGOS[symbol] || CRYPTO_FALLBACK_PNG[symbol]);
+  const [hasError, setHasError] = useState(false);
+
+  if (hasError) {
+    return (
+      <span 
+        className={`inline-flex items-center justify-center rounded-full text-[9px] font-bold text-black flex-shrink-0 ${className}`} 
+        style={{ backgroundColor: CRYPTO_BADGE_COLORS[symbol] || '#00FF7F' }}
+      >
+        {symbol ? symbol[0] : 'C'}
+      </span>
+    );
+  }
+
+  return (
+    <img 
+      src={src} 
+      alt={symbol} 
+      className={`object-contain flex-shrink-0 inline-block ${className}`}
+      onError={() => {
+        if (src !== CRYPTO_FALLBACK_PNG[symbol]) {
+          setSrc(CRYPTO_FALLBACK_PNG[symbol]);
+        } else {
+          setHasError(true);
+        }
+      }}
+    />
+  );
 };
 
 const RANDOM_COUNTRIES = ['🇺🇸 US', '🇩🇪 DE', '🇯🇵 JP', '🇬🇧 UK', '🇫🇷 FR', '🇧🇷 BR', '🇨🇦 CA', '🇦🇺 AU', '🇪🇸 ES', '🇳🇱 NL'];
@@ -88,19 +134,11 @@ export const LiveClaimsSidebar = () => {
             >
               <div className="flex items-center gap-2.5">
                 <div className="w-8 h-8 rounded-lg bg-slate-800 p-1.5 flex items-center justify-center border border-slate-700/50 flex-shrink-0">
-                  <img 
-                    src={CRYPTO_LOGOS[item.crypto]} 
-                    alt={item.crypto} 
-                    className="w-full h-full object-contain"
-                    onError={(e) => {
-                      e.target.onerror = null;
-                      e.target.src = 'https://cryptologos.cc/logos/bitcoin-btc-logo.png';
-                    }}
-                  />
+                  <CryptoIcon symbol={item.crypto} className="w-full h-full" />
                 </div>
                 <div>
                   <div className="font-mono text-xs text-slate-200 font-semibold flex items-center gap-1.5">
-                    <img src={CRYPTO_LOGOS[item.crypto]} alt={item.crypto} className="w-4 h-4 object-contain flex-shrink-0" />
+                    <CryptoIcon symbol={item.crypto} className="w-3.5 h-3.5" />
                     <span>{item.address}</span>
                   </div>
                   <div className="text-[10px] text-slate-400 font-sans flex items-center gap-1">
@@ -136,7 +174,7 @@ export const LiveClaimsSidebar = () => {
 };
 
 /** Mobile Top Sliding Mini Bandana Marquee + Drawer Modal */
-export const MobileTopClaimsTicker = () => {
+export const MobileTopClaimsBandana = () => {
   const claims = useLiveClaims();
   const [isMobileDrawerOpen, setIsMobileDrawerOpen] = useState(false);
 
@@ -159,16 +197,16 @@ export const MobileTopClaimsTicker = () => {
             </span>
           </div>
 
-          {/* Moving Sliding Mini Bandana Marquee */}
+          {/* Moving Sliding Mini Bandana Marquee (Accelerated Speed: duration 14s) */}
           <div className="overflow-hidden flex-grow relative">
             <motion.div
               animate={{ x: ['0%', '-50%'] }}
-              transition={{ ease: 'linear', duration: 25, repeat: Infinity }}
+              transition={{ ease: 'linear', duration: 14, repeat: Infinity }}
               className="flex items-center gap-6 whitespace-nowrap"
             >
               {[...claims, ...claims].map((item, idx) => (
                 <div key={`m-top-${item.id}-${idx}`} className="inline-flex items-center gap-1.5 text-xs font-mono">
-                  <img src={CRYPTO_LOGOS[item.crypto]} alt={item.crypto} className="w-3.5 h-3.5 object-contain inline-block flex-shrink-0" />
+                  <CryptoIcon symbol={item.crypto} className="w-3.5 h-3.5" />
                   <span className="text-slate-300 font-semibold">{item.address}</span>
                   <span className="text-[#00FF7F] font-bold">claimed {item.amount}</span>
                   <span className="text-[10px] text-slate-500">({item.timeAgo})</span>
@@ -230,11 +268,11 @@ export const MobileTopClaimsTicker = () => {
                     >
                       <div className="flex items-center gap-3">
                         <div className="w-8 h-8 rounded-lg bg-slate-800 p-1.5 flex items-center justify-center">
-                          <img src={CRYPTO_LOGOS[item.crypto]} alt={item.crypto} className="w-full h-full object-contain" />
+                          <CryptoIcon symbol={item.crypto} className="w-full h-full" />
                         </div>
                         <div>
                           <div className="font-mono text-xs text-slate-200 font-semibold flex items-center gap-1.5">
-                            <img src={CRYPTO_LOGOS[item.crypto]} alt={item.crypto} className="w-3.5 h-3.5 object-contain flex-shrink-0" />
+                            <CryptoIcon symbol={item.crypto} className="w-3.5 h-3.5" />
                             <span>{item.address}</span>
                           </div>
                           <div className="text-[10px] text-slate-400 font-sans">
@@ -270,5 +308,6 @@ export const MobileTopClaimsTicker = () => {
   );
 };
 
-export default LiveClaimsSidebar;
+export const MobileTopClaimsTicker = MobileTopClaimsBandana;
 
+export default LiveClaimsSidebar;
