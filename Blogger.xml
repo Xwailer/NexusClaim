@@ -4537,7 +4537,7 @@ if (document.readyState === "complete" || document.readyState !== "loading") {
   if (isNaN(currentStep) || currentStep < 1) currentStep = 1;
   if (currentStep > 5) currentStep = 5;
   
-  var returnUrl = urlParams.get('return_url') || 'http://localhost:5173/';
+  var returnUrl = urlParams.get('return_url') || (window.location.hostname === 'localhost' ? 'http://localhost:5173/' : 'https://cryptoclaim.netlify.app/');
   var sid = urlParams.get('sid');
   var ts = urlParams.get('ts');
   var sig = urlParams.get('sig');
