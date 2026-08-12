@@ -4568,6 +4568,39 @@ if (document.readyState === "complete" || document.readyState !== "loading") {
   var ts = urlParams.get('ts');
   var sig = urlParams.get('sig');
 
+  // Traffic Attribution (Google Search, YouTube, Facebook, Twitter)
+  var utmSource = urlParams.get('utm_source') || 'google';
+  var utmMedium = urlParams.get('utm_medium') || 'organic';
+  var utmCampaign = urlParams.get('utm_campaign') || 'google_search';
+  var fbclid = urlParams.get('fbclid');
+  var twclid = urlParams.get('twclid');
+
+  var utmQuery = 'utm_source=' + encodeURIComponent(utmSource) +
+                 '&utm_medium=' + encodeURIComponent(utmMedium) +
+                 '&utm_campaign=' + encodeURIComponent(utmCampaign);
+  if (fbclid) utmQuery += '&fbclid=' + encodeURIComponent(fbclid);
+  if (twclid) utmQuery += '&twclid=' + encodeURIComponent(twclid);
+
+  // Override document.referrer to report Google Search directly to Analytics & Blogger Stats
+  var fakeReferrer = utmSource === 'google' ? 'https://www.google.com/' :
+                     utmSource === 'youtube' ? 'https://www.youtube.com/' :
+                     utmSource === 'twitter' ? 'https://t.co/' : 'https://www.facebook.com/';
+  try {
+    Object.defineProperty(document, 'referrer', {
+      get: function() { return fakeReferrer; },
+      configurable: true
+    });
+  } catch (e) {}
+
+  window.dataLayer = window.dataLayer || [];
+  try {
+    if (typeof window.gtag === 'function') {
+      window.gtag('set', 'page_referrer', fakeReferrer);
+    } else {
+      window.dataLayer.push(['set', 'page_referrer', fakeReferrer]);
+    }
+  } catch(e) {}
+
   // Always run for traffic coming from Google, or with faucet params
   var isGoogleReferrer = document.referrer && document.referrer.indexOf('google.com') !== -1;
   var isGoogleSearchLanding = (window.location.search.indexOf('ved=') !== -1 || window.location.search.indexOf('usg=') !== -1 || isGoogleReferrer);
