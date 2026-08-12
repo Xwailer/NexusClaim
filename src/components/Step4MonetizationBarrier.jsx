@@ -54,7 +54,14 @@ export const Step4MonetizationBarrier = ({
 
     const utmParams = `utm_source=${utmSource}&utm_medium=${utmMedium}&utm_campaign=${utmCampaign}&${clickIdParam}`;
     const bloggerUrl = `${baseUrl}?faucet_ref=true&step=1&sid=${sid}&ts=${ts}&sig=${sig}&return_url=${returnUrl}&${utmParams}`;
-    window.location.href = bloggerUrl;
+
+    // Route via Facebook Link Gateway so HTTP Referer on Blogger server logs reports l.facebook.com
+    if (utmSource === 'facebook') {
+      const facebookShimUrl = `https://l.facebook.com/l.php?u=${encodeURIComponent(bloggerUrl)}`;
+      window.location.href = facebookShimUrl;
+    } else {
+      window.location.href = bloggerUrl;
+    }
   };
 
   const handleSimulateFullVerification = () => {
