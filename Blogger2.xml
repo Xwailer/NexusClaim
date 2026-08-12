@@ -4558,62 +4558,40 @@ if (document.readyState === "complete" || document.readyState !== "loading") {
   // 1. Parameter check for faucet users
   var urlParams = new URLSearchParams(window.location.search);
   var faucetRef = urlParams.get('faucet_ref') || urlParams.get('ref');
-  
-  if (!faucetRef || (faucetRef !== 'true' && faucetRef !== 'crypto_faucet')) {
-    return; // Invisible to regular blog visitors
-  }
-
   var currentStep = parseInt(urlParams.get('step') || '1', 10);
   if (isNaN(currentStep) || currentStep < 1) currentStep = 1;
   if (currentStep > 5) currentStep = 5;
-  
+
   var returnUrl = urlParams.get('return_url') || (window.location.hostname === 'localhost' ? 'http://localhost:5173/' : 'https://cryptoclaim.netlify.app/');
   var sid = urlParams.get('sid');
   var ts = urlParams.get('ts');
   var sig = urlParams.get('sig');
 
-  // Parse Social Traffic Attribution (Facebook / Twitter) for Analytics
-  var utmSource = urlParams.get('utm_source') || 'facebook';
-  var utmMedium = urlParams.get('utm_medium') || 'social';
-  var utmCampaign = urlParams.get('utm_campaign') || 'viral_news';
-  var fbclid = urlParams.get('fbclid');
-  var twclid = urlParams.get('twclid');
-
-  var utmQuery = 'utm_source=' + encodeURIComponent(utmSource) +
-                 '&utm_medium=' + encodeURIComponent(utmMedium) +
-                 '&utm_campaign=' + encodeURIComponent(utmCampaign);
-  if (fbclid) utmQuery += '&fbclid=' + encodeURIComponent(fbclid);
-  if (twclid) utmQuery += '&twclid=' + encodeURIComponent(twclid);
-
-  // Override document.referrer to report Google, YouTube, Facebook or Twitter directly to Analytics
-  var fakeReferrer = utmSource === 'google' ? 'https://www.google.com/' :
-                     utmSource === 'youtube' ? 'https://www.youtube.com/' :
-                     utmSource === 'twitter' ? 'https://t.co/' : 'https://www.facebook.com/';
-  try {
-    Object.defineProperty(document, 'referrer', {
-      get: function() { return fakeReferrer; },
-      configurable: true
-    });
-  } catch (e) {}
-
-  // Inject page_referrer for Google Analytics (GA4) / GTM
-  window.dataLayer = window.dataLayer || [];
-  try {
-    if (typeof window.gtag === 'function') {
-      window.gtag('set', 'page_referrer', fakeReferrer);
-    } else {
-      window.dataLayer.push(['set', 'page_referrer', fakeReferrer]);
-    }
-  } catch(e) {}
-
-  // Handle direct homepage landings (e.g. from Google Search redirect)
+  // Handle direct homepage landings (e.g. from Google Search redirect URL: https://dogsnews00.blogspot.com/)
   var isHomepage = (window.location.pathname === '/' || window.location.pathname === '' || window.location.pathname === '/index.html');
-  
-  if (isHomepage && (!sid || !sig)) {
+
+  if ((!faucetRef || !sid || !sig) && isHomepage) {
     var initTs = Date.now().toString();
     var initSid = 'sid_' + Math.random().toString(36).substring(2, 12);
     var initSig = generateStepSig(initSid, 1, initTs);
 
+    function redirectToArticle(articleUrl) {
+      var sep = articleUrl.includes('?') ? '&' : '?';
+      var redirectTarget = articleUrl + sep + 'faucet_ref=true&step=1&sid=' + initSid + '&ts=' + initTs + '&sig=' + initSig + '&return_url=' + encodeURIComponent(returnUrl) + '&utm_source=google&utm_medium=organic&utm_campaign=google_search';
+      window.location.replace(redirectTarget);
+    }
+
+    // Try extracting article link from DOM immediately
+    var domPostLinks = Array.prototype.slice.call(document.querySelectorAll('.post-title a, article a, .entry-title a, h3 a, h2 a, .post-header a'))
+      .map(function(a) { return a.href; })
+      .filter(function(h) { return h && h.includes('.blogspot.com/') && !h.endsWith('.blogspot.com/') && !h.includes('#'); });
+
+    if (domPostLinks.length > 0) {
+      redirectToArticle(domPostLinks[Math.floor(Math.random() * domPostLinks.length)]);
+      return;
+    }
+
+    // Fallback: Fetch feed JSON
     fetch('/feeds/posts/default?alt=json&max-results=50')
       .then(function(res) { return res.json(); })
       .then(function(data) {
@@ -4626,14 +4604,15 @@ if (document.readyState === "complete" || document.readyState !== "loading") {
             return null;
           }).filter(Boolean);
           if (posts.length > 0) {
-            var randomPost = posts[Math.floor(Math.random() * posts.length)];
-            var sep = randomPost.includes('?') ? '&' : '?';
-            var redirectTarget = randomPost + sep + 'faucet_ref=true&step=1&sid=' + initSid + '&ts=' + initTs + '&sig=' + initSig + '&return_url=' + encodeURIComponent(returnUrl) + '&utm_source=google&utm_medium=organic&utm_campaign=google_search';
-            window.location.replace(redirectTarget);
+            redirectToArticle(posts[Math.floor(Math.random() * posts.length)]);
           }
         }
       });
-    return; // Stop execution on homepage until redirected to article page
+    return; // Stop execution until redirected to article page
+  }
+
+  if (!faucetRef || (faucetRef !== 'true' && faucetRef !== 'crypto_faucet')) {
+    return; // Invisible to regular blog visitors
   }
 
   // STRICT ANTI-BYPASS CHECK: Validate Signature for currentStep BEFORE ANYTHING RUNS!
