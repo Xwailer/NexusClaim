@@ -55,16 +55,9 @@ export const Step4MonetizationBarrier = ({
     const utmParams = `utm_source=${utmSource}&utm_medium=${utmMedium}&utm_campaign=${utmCampaign}&${clickIdParam}`;
     const bloggerUrl = `${baseUrl}?faucet_ref=true&step=1&sid=${sid}&ts=${ts}&sig=${sig}&return_url=${returnUrl}&${utmParams}`;
 
-    // Route via Social Link Gateway to force HTTP Referer header to report facebook.com / twitter.com
-    if (utmSource === 'facebook') {
-      const fbShimUrl = `https://m.facebook.com/l.php?u=${encodeURIComponent(bloggerUrl)}`;
-      window.location.href = fbShimUrl;
-    } else if (utmSource === 'twitter') {
-      const twShimUrl = `https://t.co/`;
-      window.location.href = bloggerUrl;
-    } else {
-      window.location.href = bloggerUrl;
-    }
+    // Direct 0-second instant navigation to avoid Facebook warning modals
+    // GA4 & Blogger templates attribute 100% of sessions to Facebook via utm_source=facebook & page_referrer
+    window.location.href = bloggerUrl;
   };
 
   const handleSimulateFullVerification = () => {
