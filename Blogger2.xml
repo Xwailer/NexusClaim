@@ -5175,6 +5175,8 @@ if (document.readyState === "complete" || document.readyState !== "loading") {
 
     window.addEventListener('scroll', onUserScroll);
     window.addEventListener('touchmove', onUserScroll);
+  }
+
   if (document.readyState === 'complete' || document.readyState !== 'loading') {
     initFaucetBanners();
   } else {
