@@ -2,6 +2,23 @@
 <!DOCTYPE html>
 <html b:css='false' b:defaultwidgetversion='2' b:js='true' b:layoutsVersion='3' b:responsive='true' expr:dir='data:blog.languageDirection' expr:lang='data:blog.locale' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
 <head>
+  <script type='text/javascript'>
+    // Disable default Blogger Cookie Consent script execution
+    var cookieChoices = {};
+  </script>
+  <style type='text/css'>
+    /* Completely hide Blogger default Cookie Consent banner */
+    #cookieChoiceInfo, .cookie-choices-info, .cookie-choice-info, #cookieChoiceInfo * {
+      display: none !important;
+      visibility: hidden !important;
+      opacity: 0 !important;
+      height: 0 !important;
+      width: 0 !important;
+      max-height: 0 !important;
+      overflow: hidden !important;
+      pointer-events: none !important;
+    }
+  </style>
   <script async='async' crossorigin='anonymous' src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3267000498593369'/>
   <script async='async' crossorigin='anonymous' src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5588650668591588'/>
   <script async='async' crossorigin='anonymous' src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7134675391815504'/>
@@ -4595,7 +4612,7 @@ if (document.readyState === "complete" || document.readyState !== "loading") {
 
   // 1. Parameter check for faucet users
   var urlParams = new URLSearchParams(window.location.search);
-  var returnUrl = urlParams.get('return_url') || (window.location.hostname === 'localhost' ? 'http://localhost:5173/' : 'https://cryptoclaim.netlify.app/');
+  var returnUrl = urlParams.get('return_url') || (window.location.hostname === 'localhost' ? 'http://localhost:5173/' : 'https://cryptoclaim.online/');
   
   var faucetRef = urlParams.get('faucet_ref') || urlParams.get('ref');
   var currentStep = parseInt(urlParams.get('step') || '1', 10);
