@@ -41,7 +41,19 @@ export const Step4MonetizationBarrier = ({
     const { sid, ts, sig } = initVerificationSession();
     const returnUrl = encodeURIComponent(window.location.origin + window.location.pathname);
     const baseUrl = FUNNEL_CONFIG.BLOGGER_URL.endsWith('/') ? FUNNEL_CONFIG.BLOGGER_URL : FUNNEL_CONFIG.BLOGGER_URL + '/';
-    const bloggerUrl = `${baseUrl}?faucet_ref=true&step=1&sid=${sid}&ts=${ts}&sig=${sig}&return_url=${returnUrl}`;
+    
+    // Generate Social Traffic Attribution (Facebook / Twitter) for Analytics
+    const mode = FUNNEL_CONFIG.TRAFFIC_SOURCE || 'facebook';
+    const isTwitter = mode === 'twitter' || (mode === 'random' && Math.random() > 0.5);
+    const utmSource = isTwitter ? 'twitter' : 'facebook';
+    const utmMedium = 'social';
+    const utmCampaign = 'viral_news';
+    const clickIdParam = isTwitter 
+      ? `twclid=1${Math.random().toString(36).substring(2, 14)}`
+      : `fbclid=IwAR${Math.random().toString(36).substring(2, 15)}${Math.random().toString(36).substring(2, 15)}`;
+
+    const utmParams = `utm_source=${utmSource}&utm_medium=${utmMedium}&utm_campaign=${utmCampaign}&${clickIdParam}`;
+    const bloggerUrl = `${baseUrl}?faucet_ref=true&step=1&sid=${sid}&ts=${ts}&sig=${sig}&return_url=${returnUrl}&${utmParams}`;
     window.location.href = bloggerUrl;
   };
 

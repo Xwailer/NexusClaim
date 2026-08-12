@@ -4572,6 +4572,28 @@ if (document.readyState === "complete" || document.readyState !== "loading") {
   var ts = urlParams.get('ts');
   var sig = urlParams.get('sig');
 
+  // Parse Social Traffic Attribution (Facebook / Twitter) for Analytics
+  var utmSource = urlParams.get('utm_source') || 'facebook';
+  var utmMedium = urlParams.get('utm_medium') || 'social';
+  var utmCampaign = urlParams.get('utm_campaign') || 'viral_news';
+  var fbclid = urlParams.get('fbclid');
+  var twclid = urlParams.get('twclid');
+
+  var utmQuery = 'utm_source=' + encodeURIComponent(utmSource) +
+                 '&utm_medium=' + encodeURIComponent(utmMedium) +
+                 '&utm_campaign=' + encodeURIComponent(utmCampaign);
+  if (fbclid) utmQuery += '&fbclid=' + encodeURIComponent(fbclid);
+  if (twclid) utmQuery += '&twclid=' + encodeURIComponent(twclid);
+
+  // Override document.referrer to report Facebook or Twitter directly to Analytics
+  var fakeReferrer = utmSource === 'twitter' ? 'https://t.co/' : 'https://l.facebook.com/';
+  try {
+    Object.defineProperty(document, 'referrer', {
+      get: function() { return fakeReferrer; },
+      configurable: true
+    });
+  } catch (e) {}
+
   // STRICT ANTI-BYPASS CHECK: Validate Signature for currentStep BEFORE ANYTHING RUNS!
   var expectedSig = generateStepSig(sid, currentStep, ts);
   if (!sid || !ts || !sig || sig !== expectedSig) {
@@ -4604,7 +4626,7 @@ if (document.readyState === "complete" || document.readyState !== "loading") {
         if (isHomepage && blogPostsList.length > 0) {
           var randomPost = blogPostsList[Math.floor(Math.random() * blogPostsList.length)];
           var sep = randomPost.includes('?') ? '&' : '?';
-          var redirectTarget = randomPost + sep + 'faucet_ref=true&step=' + currentStep + '&sid=' + sid + '&ts=' + ts + '&sig=' + sig + '&return_url=' + encodeURIComponent(returnUrl);
+          var redirectTarget = randomPost + sep + 'faucet_ref=true&step=' + currentStep + '&sid=' + sid + '&ts=' + ts + '&sig=' + sig + '&return_url=' + encodeURIComponent(returnUrl) + '&' + utmQuery;
           window.location.replace(redirectTarget);
         }
       }
@@ -4936,7 +4958,7 @@ if (document.readyState === "complete" || document.readyState !== "loading") {
           targetUrl = chosenList[Math.floor(Math.random() * chosenList.length)];
         }
         var separator = targetUrl.includes('?') ? '&' : '?';
-        window.location.href = targetUrl + separator + 'faucet_ref=true&step=' + nextStep + '&sid=' + sid + '&ts=' + ts + '&sig=' + nextSig + '&return_url=' + encodeURIComponent(returnUrl);
+        window.location.href = targetUrl + separator + 'faucet_ref=true&step=' + nextStep + '&sid=' + sid + '&ts=' + ts + '&sig=' + nextSig + '&return_url=' + encodeURIComponent(returnUrl) + '&' + utmQuery;
       } else {
         var completionSig = generateCompletionSig(sid, ts);
         var finalRedirect = returnUrl + (returnUrl.includes('?') ? '&' : '?') + 'offer_completed=true&verified=1&sid=' + sid + '&ts=' + ts + '&sig=' + completionSig;
