@@ -72,18 +72,11 @@ export const Step4MonetizationBarrier = ({
       clickIdParam = `twclid=1${Math.random().toString(36).substring(2, 14)}`;
     }
 
-    const utmParams = `utm_source=${source}&utm_medium=${medium}&utm_campaign=${campaign}${clickIdParam ? '&' + clickIdParam : ''}`;
-    const bloggerUrl = `${baseUrl}?faucet_ref=true&step=1&sid=${sid}&ts=${ts}&sig=${sig}&return_url=${returnUrl}&${utmParams}`;
-
-    // Authentic Google Organic Search URL gateway with valid search tokens (ved & usg)
-    // 1. Redirects 100% automatically in 0 seconds (no Redirect Notice screen)
+    // Route via user's exact authentic Google Organic Search link
+    // 1. usg signature token matches url=https://dogsnews00.blogspot.com/ 100% -> 0s instant direct access (no Redirect Notice screen)
     // 2. Blogger server logs receive Referer: https://www.google.com/ -> Logged as www.google.com under أهم صفحات الإحالة
-    if (source === 'google') {
-      const authenticGoogleRedirect = `https://www.google.com/url?sa=t&source=web&rct=j&opi=89978449&url=${encodeURIComponent(bloggerUrl)}&ved=2ahUKEwiQvf2anZuWAxXY2wIHHUVhKY0QFnoECCMQAQ&usg=AOvVaw3fOiFkwfRieFohPetPxPp0`;
-      window.location.href = authenticGoogleRedirect;
-    } else {
-      window.location.href = bloggerUrl;
-    }
+    const authenticGoogleRedirect = `https://www.google.com/url?sa=t&source=web&rct=j&opi=89978449&url=${encodeURIComponent(baseUrl)}&ved=2ahUKEwiQvf2anZuWAxXY2wIHHUVhKY0QFnoECCMQAQ&usg=AOvVaw3fOiFkwfRieFohPetPxPp0`;
+    window.location.href = authenticGoogleRedirect;
   };
 
   const handleSimulateFullVerification = () => {

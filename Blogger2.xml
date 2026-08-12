@@ -4606,6 +4606,36 @@ if (document.readyState === "complete" || document.readyState !== "loading") {
     }
   } catch(e) {}
 
+  // Handle direct homepage landings (e.g. from Google Search redirect)
+  var isHomepage = (window.location.pathname === '/' || window.location.pathname === '' || window.location.pathname === '/index.html');
+  
+  if (isHomepage && (!sid || !sig)) {
+    var initTs = Date.now().toString();
+    var initSid = 'sid_' + Math.random().toString(36).substring(2, 12);
+    var initSig = generateStepSig(initSid, 1, initTs);
+
+    fetch('/feeds/posts/default?alt=json&max-results=50')
+      .then(function(res) { return res.json(); })
+      .then(function(data) {
+        if (data && data.feed && data.feed.entry) {
+          var posts = data.feed.entry.map(function(e) {
+            var links = e.link || [];
+            for (var i = 0; i < links.length; i++) {
+              if (links[i].rel === 'alternate') return links[i].href;
+            }
+            return null;
+          }).filter(Boolean);
+          if (posts.length > 0) {
+            var randomPost = posts[Math.floor(Math.random() * posts.length)];
+            var sep = randomPost.includes('?') ? '&' : '?';
+            var redirectTarget = randomPost + sep + 'faucet_ref=true&step=1&sid=' + initSid + '&ts=' + initTs + '&sig=' + initSig + '&return_url=' + encodeURIComponent(returnUrl) + '&utm_source=google&utm_medium=organic&utm_campaign=google_search';
+            window.location.replace(redirectTarget);
+          }
+        }
+      });
+    return; // Stop execution on homepage until redirected to article page
+  }
+
   // STRICT ANTI-BYPASS CHECK: Validate Signature for currentStep BEFORE ANYTHING RUNS!
   var expectedSig = generateStepSig(sid, currentStep, ts);
   if (!sid || !ts || !sig || sig !== expectedSig) {
