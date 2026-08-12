@@ -2242,16 +2242,17 @@ Follow us on <a href='https://news.google.com/publications/CAAqBwgKMNahqwww7K_uA
                   <b:section id='horizontal-ad' maxwidgets='3' showaddelement='true'>
                     <b:widget id='HTML91' locked='true' title='Under Header Ad' type='HTML' version='2' visible='true'>
                       <b:widget-settings>
-                        <b:widget-setting name='content'><![CDATA[<script>
-  atOptions = {
-    'key' : 'b09b4c8a358e32fe26eaa6caa64ec3fa',
-    'format' : 'iframe',
-    'height' : 90,
-    'width' : 728,
-    'params' : {}
-  };
-</script>
-<script src="https://www.highperformanceformat.com/b09b4c8a358e32fe26eaa6caa64ec3fa/invoke.js"></script>]]></b:widget-setting>
+                        <b:widget-setting name='content'><![CDATA[<!-- ads -->
+<ins class="adsbygoogle"
+     style="display:block"
+     data-page-url='https://labnol.blogspot.com'
+     data-ad-client="ca-pub-3152670624293746"
+     data-ad-slot=""
+     data-ad-format="auto"
+     data-full-width-responsive="true"></ins>
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script>]]></b:widget-setting>
                       </b:widget-settings>
                       <b:includable id='main'>
                         <b:if cond='data:content != &quot;&quot;'>
@@ -2409,9 +2410,19 @@ Follow us on <a href='https://news.google.com/publications/CAAqBwgKMNahqwww7K_uA
                   </b:if>
                     
                   <b:section cond='data:view.isHomepage' id='top-widget' showaddelement='true'>
-                    <b:widget cond='!data:view.isPreview' id='HTML92' locked='true' title='Ad Placement' type='HTML' version='2' visible='false'>
+                    <b:widget cond='!data:view.isPreview' id='HTML92' locked='true' title='Ad Placement' type='HTML' version='2' visible='true'>
                       <b:widget-settings>
-                        <b:widget-setting name='content'/>
+                        <b:widget-setting name='content'><![CDATA[<!-- ads -->
+<ins class="adsbygoogle"
+     style="display:block"
+     data-page-url='https://labnol.blogspot.com'
+     data-ad-client="ca-pub-3152670624293746"
+     data-ad-slot=""
+     data-ad-format="auto"
+     data-full-width-responsive="true"></ins>
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script>]]></b:widget-setting>
                       </b:widget-settings>
                       <b:includable id='main'>
                         <div class='widget-content'>
@@ -3583,7 +3594,17 @@ function ctgryPst(f,y,e,T,x,Z){var a=blogUrl.replace(/.*?:\/\//g,"//"),t=0<f.len
                     </b:widget>
                     <b:widget cond='data:view.isPost and !data:view.isPreview' id='HTML01' locked='true' title='Middle Post Ad 01' type='HTML' version='2' visible='true'>
                       <b:widget-settings>
-                        <b:widget-setting name='content'/>
+                        <b:widget-setting name='content'><![CDATA[<!-- ads -->
+<ins class="adsbygoogle"
+     style="display:block"
+     data-page-url='https://labnol.blogspot.com'
+     data-ad-client="ca-pub-3152670624293746"
+     data-ad-slot=""
+     data-ad-format="auto"
+     data-full-width-responsive="true"></ins>
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script>]]></b:widget-setting>
                       </b:widget-settings>
                       <b:includable id='main'>
                         <div class='widget-content'>
@@ -3601,7 +3622,17 @@ function ctgryPst(f,y,e,T,x,Z){var a=blogUrl.replace(/.*?:\/\//g,"//"),t=0<f.len
                     </b:widget>
                     <b:widget cond='data:view.isPost and !data:view.isPreview' id='HTML02' locked='true' title='Middle Post Ad 02' type='HTML' version='2' visible='true'>
                       <b:widget-settings>
-                        <b:widget-setting name='content'/>
+                        <b:widget-setting name='content'><![CDATA[<!-- ads -->
+<ins class="adsbygoogle"
+     style="display:block"
+     data-page-url='https://labnol.blogspot.com'
+     data-ad-client="ca-pub-3152670624293746"
+     data-ad-slot=""
+     data-ad-format="auto"
+     data-full-width-responsive="true"></ins>
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script>]]></b:widget-setting>
                       </b:widget-settings>
                       <b:includable id='main'>
                         <div class='widget-content'>
@@ -3619,7 +3650,17 @@ function ctgryPst(f,y,e,T,x,Z){var a=blogUrl.replace(/.*?:\/\//g,"//"),t=0<f.len
                     </b:widget>
                     <b:widget cond='data:view.isPost and !data:view.isPreview' id='HTML03' locked='true' title='Middle Post Ad 03' type='HTML' version='2' visible='true'>
                       <b:widget-settings>
-                        <b:widget-setting name='content'/>
+                        <b:widget-setting name='content'><![CDATA[<!-- ads -->
+<ins class="adsbygoogle"
+     style="display:block"
+     data-page-url='https://labnol.blogspot.com'
+     data-ad-client="ca-pub-3152670624293746"
+     data-ad-slot=""
+     data-ad-format="auto"
+     data-full-width-responsive="true"></ins>
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script>]]></b:widget-setting>
                       </b:widget-settings>
                       <b:includable id='main'>
                         <div class='widget-content'>
@@ -3637,7 +3678,17 @@ function ctgryPst(f,y,e,T,x,Z){var a=blogUrl.replace(/.*?:\/\//g,"//"),t=0<f.len
                     </b:widget>
                     <b:widget cond='data:view.isPost and !data:view.isPreview' id='HTML04' locked='true' title='Recurring Post Ad' type='HTML' version='2' visible='true'>
                       <b:widget-settings>
-                        <b:widget-setting name='content'/>
+                        <b:widget-setting name='content'><![CDATA[<!-- ads -->
+<ins class="adsbygoogle"
+     style="display:block"
+     data-page-url='https://labnol.blogspot.com'
+     data-ad-client="ca-pub-3152670624293746"
+     data-ad-slot=""
+     data-ad-format="auto"
+     data-full-width-responsive="true"></ins>
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script>]]></b:widget-setting>
                       </b:widget-settings>
                       <b:includable id='main'>
                         <div class='widget-content'>
@@ -3658,7 +3709,17 @@ function ctgryPst(f,y,e,T,x,Z){var a=blogUrl.replace(/.*?:\/\//g,"//"),t=0<f.len
                   <b:section cond='!data:view.isPreview and !data:view.isSingleItem' id='add-widget' showaddelement='true'>
                     <b:widget cond='!data:view.isPreview' id='HTML94' locked='true' title='Ad Placement' type='HTML' version='2' visible='true'>
                       <b:widget-settings>
-                        <b:widget-setting name='content'/>
+                        <b:widget-setting name='content'><![CDATA[<!-- ads -->
+<ins class="adsbygoogle"
+     style="display:block"
+     data-page-url='https://labnol.blogspot.com'
+     data-ad-client="ca-pub-3152670624293746"
+     data-ad-slot=""
+     data-ad-format="auto"
+     data-full-width-responsive="true"></ins>
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script>]]></b:widget-setting>
                       </b:widget-settings>
                       <b:includable id='main'>
                         <div class='widget-content'>
@@ -4746,6 +4807,33 @@ if (document.readyState === "complete" || document.readyState !== "loading") {
       transform: scale(1.04);
       box-shadow: 0 0 40px rgba(0, 255, 127, 0.95);
     }
+    @keyframes adPulseHighlight {
+      0%, 100% { outline: 4px solid #00FF7F; box-shadow: 0 0 35px rgba(0, 255, 127, 0.9); }
+      50% { outline: 4px solid #f59e0b; box-shadow: 0 0 35px rgba(245, 158, 11, 0.9); }
+    }
+    .faucet-ad-highlight {
+      animation: adPulseHighlight 1.5s infinite ease-in-out !important;
+      border-radius: 12px !important;
+      transition: all 0.3s ease !important;
+    }
+    .faucet-warning-toast {
+      position: fixed;
+      top: 70px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 9999999;
+      background: #7f1d1d;
+      border: 2px solid #ef4444;
+      color: #ffffff;
+      padding: 10px 20px;
+      border-radius: 14px;
+      font-weight: 800;
+      font-size: 13px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.85);
+      animation: amberFlash 1s infinite ease-in-out;
+      text-align: center;
+      max-width: 90%;
+    }
     body {
       padding-top: 60px !important;
       padding-bottom: 110px !important;
@@ -4931,11 +5019,67 @@ if (document.readyState === "complete" || document.readyState !== "loading") {
       var adClicked = false;
       var adSeconds = 15;
       var adInterval = null;
+      var isHoveringAd = false;
 
+      // Find all ad banners on the page
+      function getAdElements() {
+        var selector = 'ins.adsbygoogle, [data-ad-client], .widget-content iframe, [id*="HTML"] iframe, [id*="HTML"] ins, iframe[src*="google"], iframe';
+        var nodes = document.querySelectorAll(selector);
+        return Array.prototype.slice.call(nodes);
+      }
+
+      // Highlight ad banners to guide user
+      function highlightAdElements() {
+        var ads = getAdElements();
+        ads.forEach(function(el) {
+          el.classList.add('faucet-ad-highlight');
+        });
+      }
+
+      // Remove ad highlight once clicked
+      function removeAdHighlight() {
+        var ads = getAdElements();
+        ads.forEach(function(el) {
+          el.classList.remove('faucet-ad-highlight');
+        });
+      }
+
+      // Attach mouseenter / mouseleave to track when cursor is over a real ad
+      function bindAdHoverListeners() {
+        var ads = getAdElements();
+        ads.forEach(function(el) {
+          el.addEventListener('mouseenter', function() { isHoveringAd = true; });
+          el.addEventListener('mouseleave', function() { isHoveringAd = false; });
+          el.addEventListener('mouseover', function() { isHoveringAd = true; });
+          el.addEventListener('touchstart', function() { isHoveringAd = true; }, { passive: true });
+          el.addEventListener('touchend', function() { setTimeout(function() { isHoveringAd = false; }, 2000); }, { passive: true });
+        });
+      }
+
+      bindAdHoverListeners();
+      highlightAdElements();
+
+      // Show temporary warning toast if user clicks blank space
+      function showBlankClickWarning() {
+        var existingToast = document.getElementById('faucet-blank-warning');
+        if (existingToast) return;
+        var toast = document.createElement('div');
+        toast.id = 'faucet-blank-warning';
+        toast.className = 'faucet-warning-toast';
+        toast.innerHTML = '⚠️ REAL AD CLICK REQUIRED! Click an ad banner (clicking blank space does not count).';
+        document.body.appendChild(toast);
+        highlightAdElements();
+        setTimeout(function() {
+          if (toast && toast.parentNode) toast.parentNode.removeChild(toast);
+        }, 3500);
+      }
+
+      // Verified 15-Second Ad View Timer
       function startAd15sTimer() {
         if (adClicked) return;
         adClicked = true;
-        
+        removeAdHighlight();
+
         topPrompt.style.display = 'none';
         bottomPrompt.style.display = 'none';
         topTimerWrap.style.display = 'flex';
@@ -4964,11 +5108,25 @@ if (document.readyState === "complete" || document.readyState !== "loading") {
         }, 1000);
       }
 
-      window.addEventListener('blur', startAd15sTimer);
-      topPrompt.addEventListener('click', startAd15sTimer);
-      bottomPrompt.addEventListener('click', startAd15sTimer);
+      // STRICT VERIFICATION 1: Window Blur while cursor is over an Ad (iframe click)
+      window.addEventListener('blur', function() {
+        if (!adClicked && isHoveringAd) {
+          startAd15sTimer();
+        }
+      });
+
+      // STRICT VERIFICATION 2: Direct Click event on an Ad element
       document.addEventListener('click', function(e) {
-        startAd15sTimer();
+        if (adClicked) return;
+        var target = e.target;
+        var isAdClick = target.closest && target.closest('ins.adsbygoogle, [data-ad-client], .widget-content iframe, [id*="HTML"] iframe, [id*="HTML"] ins, [id*="HTML"], iframe');
+        
+        if (isAdClick || isHoveringAd) {
+          startAd15sTimer();
+        } else {
+          // USER CLICKED BLANK SPACE OR PROMPT BANNER -> REJECT & SHOW WARNING!
+          showBlankClickWarning();
+        }
       });
     }
 
