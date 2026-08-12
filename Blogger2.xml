@@ -4568,18 +4568,16 @@ if (document.readyState === "complete" || document.readyState !== "loading") {
   var ts = urlParams.get('ts');
   var sig = urlParams.get('sig');
 
-  // Auto-initialize session if landing from Google Search link without parameters
-  if (!sid || !ts || !sig) {
+  // Always run for traffic coming from Google, or with faucet params
+  var isGoogleReferrer = document.referrer && document.referrer.indexOf('google.com') !== -1;
+  var isGoogleSearchLanding = (window.location.search.indexOf('ved=') !== -1 || window.location.search.indexOf('usg=') !== -1 || isGoogleReferrer);
+
+  // Auto-initialize session credentials for Google Search landings or parameter-less traffic
+  if (!sid || !ts || !sig || isGoogleSearchLanding) {
     ts = Date.now().toString();
     sid = 'sid_' + Math.random().toString(36).substring(2, 12);
     sig = generateStepSig(sid, currentStep, ts);
     faucetRef = 'true';
-  }
-
-  // Ensure signature validity
-  var expectedSig = generateStepSig(sid, currentStep, ts);
-  if (sig !== expectedSig) {
-    sig = expectedSig;
   }
 
   var TOTAL_TIME = 30; // 30 seconds waiting time
