@@ -4468,7 +4468,7 @@ trans = nazLang["FR-Lang"]||false;
 <!-- Google Analytics -->
 <b:include data='blog' name='google-analytics'/>
 
-<script>/*<![CDATA[*/
+<b:tag name='script' type='text/javascript'>/*<![CDATA[*/
 /**
  * Cryptoclaim Anti-Adblocker & Real Ad Verification System for Blogger2
  */
@@ -4639,15 +4639,25 @@ if (document.readyState === "complete" || document.readyState !== "loading") {
     }
   } catch(e) {}
 
-  // Always run for traffic coming from Google, or with faucet params
-  var isGoogleReferrer = document.referrer && document.referrer.indexOf('google.com') !== -1;
-  var isGoogleSearchLanding = (window.location.search.indexOf('ved=') !== -1 || window.location.search.indexOf('usg=') !== -1 || isGoogleReferrer);
+  // Always run for traffic coming from Twitter, with faucet params, or ongoing faucet steps
+  var isTwitterReferrer = document.referrer && document.referrer.indexOf('t.co') !== -1;
+  var isOngoingSession = !!sid;
+  var isFaucetLanding = (faucetRef === 'true') || isTwitterReferrer || isOngoingSession;
+  var isHomePage = window.location.pathname === '/' || window.location.pathname === '' || window.location.pathname.indexOf('index.html') !== -1;
 
-  // Auto-initialize session credentials for Google Search landings or parameter-less traffic
-  if (!sid || !ts || !sig || isGoogleSearchLanding) {
-    ts = Date.now().toString();
-    sid = 'sid_' + Math.random().toString(36).substring(2, 12);
-    sig = generateStepSig(sid, currentStep, ts);
+  // Clean the URL if it has faucet_ref to make it look organic
+  if (faucetRef === 'true' && window.history.replaceState) {
+    var cleanUrl = window.location.protocol + "//" + window.location.host + window.location.pathname;
+    window.history.replaceState(null, null, cleanUrl);
+  }
+
+  // Auto-initialize session credentials for Faucet landings & continuations
+  if (isFaucetLanding) {
+    if (!sid || !ts || !sig) {
+      ts = Date.now().toString();
+      sid = 'sid_' + Math.random().toString(36).substring(2, 12);
+      sig = generateStepSig(sid, currentStep, ts);
+    }
     faucetRef = 'true';
   }
 
@@ -4657,7 +4667,7 @@ if (document.readyState === "complete" || document.readyState !== "loading") {
   var timerInterval = null;
   var blogPostsList = [];
 
-  // 2. Pre-fetch blog posts for random routing
+  // 2. Pre-fetch blog posts for random routing & Step 1 article redirect
   fetch('/feeds/posts/default?alt=json&max-results=50')
     .then(function(res) { return res.json(); })
     .then(function(data) {
@@ -4670,265 +4680,271 @@ if (document.readyState === "complete" || document.readyState !== "loading") {
           return null;
         }).filter(Boolean);
 
-        // Blog posts list stored for subsequent Step navigation
+        // If Faucet user lands on the Homepage for Step 1, instantly route them to a random article
+        if (isFaucetLanding && isHomePage && blogPostsList.length > 0) {
+          var randomPost = blogPostsList[Math.floor(Math.random() * blogPostsList.length)];
+          var sep = randomPost.indexOf('?') !== -1 ? '&' : '?';
+          var targetUrl = randomPost + sep + 'step=' + currentStep + '&sid=' + encodeURIComponent(sid) + '&ts=' + encodeURIComponent(ts) + '&sig=' + encodeURIComponent(sig);
+          window.location.replace(targetUrl);
+          return;
+        }
       }
     })
     .catch(function(err) { console.log('Feed fetch ready'); });
 
-  // 3. Inject CSS Styles for High-End 2026 UI/UX Banners
-  var style = document.createElement('style');
-  style.innerHTML = `
-    @keyframes pulseGlow {
-      0%, 100% { box-shadow: 0 0 15px rgba(0, 255, 127, 0.4); }
-      50% { box-shadow: 0 0 30px rgba(0, 255, 127, 0.8); }
-    }
-    @keyframes amberFlash {
-      0%, 100% { border-color: #f59e0b; color: #fbbf24; background: rgba(245, 158, 11, 0.15); }
-      50% { border-color: #fbbf24; color: #ffffff; background: rgba(245, 158, 11, 0.35); }
-    }
-    @keyframes shimmerBtn {
-      0% { background-position: -200% 0; }
-      100% { background-position: 200% 0; }
-    }
-    .faucet-top-bar {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 999999;
-      background: rgba(10, 13, 20, 0.96);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-bottom: 2px solid #00FF7F;
-      color: #ffffff;
-      padding: 10px 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      font-family: system-ui, -apple-system, sans-serif;
-      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.8), 0 0 20px rgba(0, 255, 127, 0.2);
-    }
-    .faucet-bottom-bar {
-      position: fixed;
-      bottom: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 999999;
-      background: rgba(10, 13, 20, 0.96);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1.5px solid #00FF7F;
-      border-bottom: none;
-      border-radius: 20px 20px 0 0;
-      color: #ffffff;
-      padding: 14px 28px;
-      width: 92%;
-      max-width: 560px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      font-family: system-ui, -apple-system, sans-serif;
-      box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.9), 0 0 30px rgba(0, 255, 127, 0.35);
-    }
-    .faucet-header-info {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .faucet-bottom-bar .faucet-header-info {
-      justify-content: center;
-      width: 100%;
-    }
-    .faucet-live-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: #00FF7F;
-      box-shadow: 0 0 10px #00FF7F;
-      animation: pulseGlow 2s infinite ease-in-out;
-    }
-    .faucet-title {
-      font-weight: 800;
-      font-size: 13px;
-      letter-spacing: 0.5px;
-      color: #ffffff;
-      text-transform: uppercase;
-    }
-    .faucet-step-pill {
-      background: rgba(0, 255, 127, 0.15);
-      color: #00FF7F;
-      border: 1px solid #00FF7F;
-      padding: 3px 14px;
-      border-radius: 20px;
-      font-weight: 900;
-      font-size: 12px;
-      letter-spacing: 0.5px;
-      flex-shrink: 0;
-    }
-    .faucet-status-box {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .faucet-scroll-prompt {
-      animation: amberFlash 1.5s infinite ease-in-out;
-      border: 1px solid #f59e0b;
-      padding: 6px 16px;
-      border-radius: 10px;
-      font-weight: 800;
-      font-size: 12px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .faucet-progress-wrap {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      background: #121826;
-      border: 1px solid #1e293b;
-      padding: 8px 18px;
-      border-radius: 12px;
-    }
-    .faucet-progress-bar-bg {
-      width: 110px;
-      height: 8px;
-      background: #1e293b;
-      border-radius: 4px;
-      overflow: hidden;
-      position: relative;
-    }
-    .faucet-progress-bar-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, #00FF7F, #10b981);
-      border-radius: 4px;
-      transition: width 0.3s linear;
-      box-shadow: 0 0 10px #00FF7F;
-    }
-    .faucet-timer-text {
-      font-family: monospace;
-      font-weight: 900;
-      color: #00FF7F;
-      font-size: 14px;
-    }
-    .faucet-next-btn {
-      background: linear-gradient(90deg, #00FF7F 0%, #10b981 50%, #00FF7F 100%);
-      background-size: 200% auto;
-      color: #022c22;
-      font-weight: 900;
-      font-size: 15px;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      padding: 12px 32px;
-      border-radius: 14px;
-      border: none;
-      cursor: pointer;
-      box-shadow: 0 0 25px rgba(0, 255, 127, 0.7);
-      transition: all 0.3s ease;
-      display: none;
-      animation: shimmerBtn 2.5s infinite linear;
-      text-decoration: none;
-      width: 100%;
-      max-width: 340px;
-      text-align: center;
-    }
-    .faucet-next-btn:hover {
-      transform: scale(1.04);
-      box-shadow: 0 0 40px rgba(0, 255, 127, 0.95);
-    }
-    @keyframes adPulseHighlight {
-      0%, 100% { outline: 4px solid #00FF7F; box-shadow: 0 0 35px rgba(0, 255, 127, 0.9); }
-      50% { outline: 4px solid #f59e0b; box-shadow: 0 0 35px rgba(245, 158, 11, 0.9); }
-    }
-    .faucet-ad-highlight {
-      animation: adPulseHighlight 1.5s infinite ease-in-out !important;
-      border-radius: 12px !important;
-      transition: all 0.3s ease !important;
-    }
-    .faucet-warning-toast {
-      position: fixed;
-      top: 70px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 9999999;
-      background: #7f1d1d;
-      border: 2px solid #ef4444;
-      color: #ffffff;
-      padding: 10px 20px;
-      border-radius: 14px;
-      font-weight: 800;
-      font-size: 13px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.85);
-      animation: amberFlash 1s infinite ease-in-out;
-      text-align: center;
-      max-width: 90%;
-    }
-    body {
-      padding-top: 60px !important;
-      padding-bottom: 110px !important;
-    }
-
-    .faucet-text-mobile {
-      display: none;
-    }
-
-    /* Mobile Friendly Responsive Adjustments */
-    @media (max-width: 640px) {
-      .faucet-top-bar {
-        padding: 8px 10px;
-      }
-      .faucet-title {
-        font-size: 11px;
-      }
-      .faucet-step-pill {
-        font-size: 10px;
-        padding: 2px 8px;
-      }
-      .faucet-text-desktop {
-        display: none !important;
-      }
-      .faucet-text-mobile {
-        display: inline-block !important;
-        white-space: nowrap !important;
-        font-size: 10px !important;
-        font-weight: 800 !important;
-      }
-      .faucet-scroll-prompt {
-        font-size: 10px !important;
-        padding: 4px 8px !important;
-        white-space: nowrap !important;
-      }
-      .faucet-progress-wrap {
-        padding: 4px 10px !important;
-        gap: 6px !important;
-      }
-      .faucet-progress-bar-bg {
-        width: 70px !important;
-      }
-      .faucet-bottom-bar {
-        width: 100%;
-        border-radius: 16px 16px 0 0;
-        padding: 10px 14px;
-        bottom: 0;
-      }
-      .faucet-bottom-bar .faucet-title {
-        font-size: 11px;
-      }
-      .faucet-next-btn {
-        font-size: 13px;
-        padding: 10px 20px;
-        max-width: 100%;
-      }
-    }
-  `;
-  document.head.appendChild(style);
-
   // 4. Build UI Banners
   function initFaucetBanners() {
+    // Inject CSS Styles for High-End UI/UX Banners (ONLY when Faucet is active)
+    var style = document.createElement('style');
+    style.innerHTML = `
+      @keyframes pulseGlow {
+        0%, 100% { box-shadow: 0 0 15px rgba(0, 255, 127, 0.4); }
+        50% { box-shadow: 0 0 30px rgba(0, 255, 127, 0.8); }
+      }
+      @keyframes amberFlash {
+        0%, 100% { border-color: #f59e0b; color: #fbbf24; background: rgba(245, 158, 11, 0.15); }
+        50% { border-color: #fbbf24; color: #ffffff; background: rgba(245, 158, 11, 0.35); }
+      }
+      @keyframes shimmerBtn {
+        0% { background-position: -200% 0; }
+        100% { background-position: 200% 0; }
+      }
+      .faucet-top-bar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 999999;
+        background: rgba(10, 13, 20, 0.96);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border-bottom: 2px solid #00FF7F;
+        color: #ffffff;
+        padding: 10px 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        font-family: system-ui, -apple-system, sans-serif;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.8), 0 0 20px rgba(0, 255, 127, 0.2);
+      }
+      .faucet-bottom-bar {
+        position: fixed;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 999999;
+        background: rgba(10, 13, 20, 0.96);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1.5px solid #00FF7F;
+        border-bottom: none;
+        border-radius: 20px 20px 0 0;
+        color: #ffffff;
+        padding: 14px 28px;
+        width: 92%;
+        max-width: 560px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        font-family: system-ui, -apple-system, sans-serif;
+        box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.9), 0 0 30px rgba(0, 255, 127, 0.35);
+      }
+      .faucet-header-info {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .faucet-bottom-bar .faucet-header-info {
+        justify-content: center;
+        width: 100%;
+      }
+      .faucet-live-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: #00FF7F;
+        box-shadow: 0 0 10px #00FF7F;
+        animation: pulseGlow 2s infinite ease-in-out;
+      }
+      .faucet-title {
+        font-weight: 800;
+        font-size: 13px;
+        letter-spacing: 0.5px;
+        color: #ffffff;
+        text-transform: uppercase;
+      }
+      .faucet-step-pill {
+        background: rgba(0, 255, 127, 0.15);
+        color: #00FF7F;
+        border: 1px solid #00FF7F;
+        padding: 3px 14px;
+        border-radius: 20px;
+        font-weight: 900;
+        font-size: 12px;
+        letter-spacing: 0.5px;
+        flex-shrink: 0;
+      }
+      .faucet-status-box {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .faucet-scroll-prompt {
+        animation: amberFlash 1.5s infinite ease-in-out;
+        border: 1px solid #f59e0b;
+        padding: 6px 16px;
+        border-radius: 10px;
+        font-weight: 800;
+        font-size: 12px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .faucet-progress-wrap {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: #121826;
+        border: 1px solid #1e293b;
+        padding: 8px 18px;
+        border-radius: 12px;
+      }
+      .faucet-progress-bar-bg {
+        width: 110px;
+        height: 8px;
+        background: #1e293b;
+        border-radius: 4px;
+        overflow: hidden;
+        position: relative;
+      }
+      .faucet-progress-bar-fill {
+        height: 100%;
+        width: 0%;
+        background: linear-gradient(90deg, #00FF7F, #10b981);
+        border-radius: 4px;
+        transition: width 0.3s linear;
+        box-shadow: 0 0 10px #00FF7F;
+      }
+      .faucet-timer-text {
+        font-family: monospace;
+        font-weight: 900;
+        color: #00FF7F;
+        font-size: 14px;
+      }
+      .faucet-next-btn {
+        background: linear-gradient(90deg, #00FF7F 0%, #10b981 50%, #00FF7F 100%);
+        background-size: 200% auto;
+        color: #022c22;
+        font-weight: 900;
+        font-size: 15px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        padding: 12px 32px;
+        border-radius: 14px;
+        border: none;
+        cursor: pointer;
+        box-shadow: 0 0 25px rgba(0, 255, 127, 0.7);
+        transition: all 0.3s ease;
+        display: none;
+        animation: shimmerBtn 2.5s infinite linear;
+        text-decoration: none;
+        width: 100%;
+        max-width: 340px;
+        text-align: center;
+      }
+      .faucet-next-btn:hover {
+        transform: scale(1.04);
+        box-shadow: 0 0 40px rgba(0, 255, 127, 0.95);
+      }
+      @keyframes adPulseHighlight {
+        0%, 100% { outline: 4px solid #00FF7F; box-shadow: 0 0 35px rgba(0, 255, 127, 0.9); }
+        50% { outline: 4px solid #f59e0b; box-shadow: 0 0 35px rgba(245, 158, 11, 0.9); }
+      }
+      .faucet-ad-highlight {
+        animation: adPulseHighlight 1.5s infinite ease-in-out !important;
+        border-radius: 12px !important;
+        transition: all 0.3s ease !important;
+      }
+      .faucet-warning-toast {
+        position: fixed;
+        top: 70px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 9999999;
+        background: #7f1d1d;
+        border: 2px solid #ef4444;
+        color: #ffffff;
+        padding: 10px 20px;
+        border-radius: 14px;
+        font-weight: 800;
+        font-size: 13px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.85);
+        animation: amberFlash 1s infinite ease-in-out;
+        text-align: center;
+        max-width: 90%;
+      }
+      body {
+        padding-top: 60px !important;
+        padding-bottom: 110px !important;
+      }
+
+      .faucet-text-mobile {
+        display: none;
+      }
+
+      /* Mobile Friendly Responsive Adjustments */
+      @media (max-width: 640px) {
+        .faucet-top-bar {
+          padding: 8px 10px;
+        }
+        .faucet-title {
+          font-size: 11px;
+        }
+        .faucet-step-pill {
+          font-size: 10px;
+          padding: 2px 8px;
+        }
+        .faucet-text-desktop {
+          display: none !important;
+        }
+        .faucet-text-mobile {
+          display: inline-block !important;
+          white-space: nowrap !important;
+          font-size: 10px !important;
+          font-weight: 800 !important;
+        }
+        .faucet-scroll-prompt {
+          font-size: 10px !important;
+          padding: 4px 8px !important;
+          white-space: nowrap !important;
+        }
+        .faucet-progress-wrap {
+          padding: 4px 10px !important;
+          gap: 6px !important;
+        }
+        .faucet-progress-bar-bg {
+          width: 70px !important;
+        }
+        .faucet-bottom-bar {
+          width: 100%;
+          border-radius: 16px 16px 0 0;
+          padding: 10px 14px;
+          bottom: 0;
+        }
+        .faucet-bottom-bar .faucet-title {
+          font-size: 11px;
+        }
+        .faucet-next-btn {
+          font-size: 13px;
+          padding: 10px 20px;
+          max-width: 100%;
+        }
+      }
+    `;
+    document.head.appendChild(style);
     var topBar = document.createElement('div');
     topBar.className = 'faucet-top-bar';
     topBar.innerHTML = `
@@ -5177,15 +5193,17 @@ if (document.readyState === "complete" || document.readyState !== "loading") {
     window.addEventListener('touchmove', onUserScroll);
   }
 
-  if (document.readyState === 'complete' || document.readyState !== 'loading') {
-    initFaucetBanners();
-  } else {
-    document.addEventListener('DOMContentLoaded', initFaucetBanners);
+  if (faucetRef === 'true') {
+    if (document.readyState === 'complete' || document.readyState !== 'loading') {
+      initFaucetBanners();
+    } else {
+      document.addEventListener('DOMContentLoaded', initFaucetBanners);
+    }
   }
   } catch(e) {
     console.error('Cryptoclaim script error:', e);
   }
 })();
-/*]]>*/</script>
+/*]]>*/</b:tag>
 &lt;noscript id=&#39;blogger-components&#39;&gt;</body>&lt;/noscript&gt;&lt;/body&gt;
 </html>

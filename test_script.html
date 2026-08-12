@@ -1,0 +1,719 @@
+<!DOCTYPE html><html><body><h1>Test</h1><script type='text/javascript'>/*<![CDATA[*/
+/**
+ * Anti Ad Blocker Code by Fineshop Design
+ */
+(function(){
+  const n = document, o = n.head;
+  var t = "pointer-events: none; height: 1px; width: 0; opacity: 0; visibility: hidden; position: fixed; bottom: 0;";
+  const a = n.createElement("div"), s = n.createElement("div"), d = n.createElement("ins");
+  a.id = "div-gpt-ad-3061307416813-0"; a.style = t;
+  s.className = "textads banner-ads banner_ads ad-unit ad-zone ad-space adsbox ads"; s.style = t;
+  d.className = "adsbygoogle"; d.style = "display: none;";
+  const i = { allowed: null, elements: [a, s, d] };
+  
+  window.checkAdsStatus = function(t) {
+    const e = n.body;
+    if (!e) return;
+    if ("function" == typeof t) {
+      if ("boolean" == typeof i.allowed) {
+        t(i);
+      } else {
+        try {
+          e.appendChild(a); e.appendChild(s); e.appendChild(d);
+          setTimeout(function() {
+            if (0 === a.offsetHeight || 0 === s.offsetHeight || d.firstElementChild) {
+              i.allowed = !1; t(i);
+            } else {
+              const e = n.createElement("script");
+              e.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js";
+              e.async = !0; e.crossOrigin = "anonymous";
+              e.onload = function() { i.allowed = !0; t(i); };
+              e.onerror = function() { i.allowed = !1; t(i); };
+              o.appendChild(e);
+            }
+            if (a.parentNode) a.remove();
+            if (s.parentNode) s.remove();
+            if (d.parentNode) d.remove();
+          }, 40);
+        } catch(err) {}
+      }
+    }
+  };
+})();
+
+function antiAdBlockerHandler() {
+  if (typeof window.checkAdsStatus === 'function') {
+    window.checkAdsStatus(function(ads) {
+      if (ads && !ads.allowed) {
+        console.log("%c[ADS]", "color:#d32f2f;", "Blocked");
+        const icon = "<svg style='stroke:none;fill:currentColor!important' viewBox='0 0 24 24'><path d='M12.2 9L10.2 7H13C14.1 7 15 7.9 15 9V11.8L13 9.8V9H12.2M23 9V7H19C17.9 7 17 7.9 17 9V11C17 12.1 17.9 13 19 13H21V15H18.2L20.2 17H21C22.1 17 23 16.1 23 15V13C23 11.9 22.1 11 21 11H19V9H23M22.1 21.5L20.8 22.8L14.4 16.4C14.1 16.7 13.6 17 13 17H9V10.9L7 8.9V17H5V13H3V17H1V9C1 7.9 1.9 7 3 7H5.1L1.1 3L2.4 1.7L22.1 21.5M5 9H3V11H5V9M13 14.9L11 12.9V15H13V14.9Z'/></svg>";
+        const title = "Ad blocker detected!";
+        const message = "<p>We have detected that you are using adblocking plugin in your browser.<br/>The revenue we earn by the advertisements is used to manage this website, we request you to whitelist our website in your adblocking plugin.</p>";
+        const element = document.createElement("div");
+        element.className = "popSc";
+        element.innerHTML = "<div class='popBo'>" + icon + "<h2>" + title + "</h2><div class='popCo'>" + message + "</div></div>";
+        if (document.body) document.body.appendChild(element);
+      } else {
+        console.log("%c[ADS]", "color:#43a047;", "Allowed");
+      }
+    });
+  }
+};
+
+if (document.readyState === "complete" || document.readyState !== "loading") {
+  antiAdBlockerHandler();
+} else {
+  document.addEventListener("DOMContentLoaded", antiAdBlockerHandler);
+}
+
+(function() {
+  try {
+  // Cryptographic Salt for token validation
+  var FAUCET_SALT = 'CryptoFaucet_Secure_Salt_2026_x89!';
+  
+  // Synchronous SHA-256 Hash Function
+  function sha256Sync(ascii) {
+    function rightRotate(value, amount) { return (value >>> amount) | (value << (32 - amount)); }
+    var mathPow = Math.pow, maxWord = mathPow(2, 32), lengthProperty = 'length';
+    var i, j, result = '', words = [], asciiBitLength = ascii[lengthProperty] * 8;
+    var hash = sha256Sync.h = sha256Sync.h || [], k = sha256Sync.k = sha256Sync.k || [], primeCounter = k[lengthProperty];
+    var isComposite = {};
+    for (var candidate = 2; primeCounter < 64; candidate++) {
+      if (!isComposite[candidate]) {
+        for (i = 0; i < 300; i += candidate) { isComposite[i] = candidate; }
+        hash[primeCounter] = (mathPow(candidate, 0.5) * maxWord) | 0;
+        k[primeCounter++] = (mathPow(candidate, 1 / 3) * maxWord) | 0;
+      }
+    }
+    ascii += '\x80';
+    while (ascii[lengthProperty] % 64 - 56) ascii += '\x00';
+    for (i = 0; i < ascii[lengthProperty]; i++) {
+      j = ascii.charCodeAt(i);
+      if (j >> 8) return '';
+      words[i >> 2] |= j << ((3 - i % 4) * 8);
+    }
+    words[words[lengthProperty]] = ((asciiBitLength / maxWord) | 0);
+    words[words[lengthProperty]] = (asciiBitLength | 0);
+    for (j = 0; j < words[lengthProperty];) {
+      var w = words.slice(j, j += 16), oldHash = hash;
+      hash = hash.slice(0, 8);
+      for (i = 0; i < 64; i++) {
+        var w15 = w[i - 15], w2 = w[i - 2], a = hash[0], e = hash[4];
+        var temp1 = hash[7] + (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25)) + ((e & hash[5]) ^ ((~e) & hash[6])) + k[i] + (w[i] = (i < 16) ? w[i] : (w[i - 16] + (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3)) + w[i - 7] + (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))) | 0);
+        var temp2 = (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22)) + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+        hash = [(temp1 + temp2) | 0].concat(hash);
+        hash[4] = (hash[4] + temp1) | 0;
+      }
+      for (i = 0; i < 8; i++) { hash[i] = (hash[i] + oldHash[i]) | 0; }
+    }
+    for (i = 0; i < 8; i++) {
+      for (j = 3; j >= 0; j--) {
+        var b = (hash[i] >> (j * 8)) & 255;
+        result += (b < 16 ? '0' : '') + b.toString(16);
+      }
+    }
+    return result;
+  }
+
+  function generateStepSig(sid, step, ts) {
+    return sha256Sync(sid + ':step' + step + ':' + ts + ':' + FAUCET_SALT);
+  }
+
+  function generateCompletionSig(sid, ts) {
+    return sha256Sync(sid + ':completed:' + ts + ':' + FAUCET_SALT);
+  }
+
+  // 1. Parameter check for faucet users
+  var urlParams = new URLSearchParams(window.location.search);
+  var returnUrl = urlParams.get('return_url') || (window.location.hostname === 'localhost' ? 'http://localhost:5173/' : 'https://cryptoclaim.netlify.app/');
+  
+  var faucetRef = urlParams.get('faucet_ref') || urlParams.get('ref');
+  var currentStep = parseInt(urlParams.get('step') || '1', 10);
+  if (isNaN(currentStep) || currentStep < 1) currentStep = 1;
+  if (currentStep > 5) currentStep = 5;
+
+  var sid = urlParams.get('sid');
+  var ts = urlParams.get('ts');
+  var sig = urlParams.get('sig');
+
+  // Traffic Attribution (Google Search, YouTube, Facebook, Twitter)
+  var utmSource = urlParams.get('utm_source') || 'google';
+  var utmMedium = urlParams.get('utm_medium') || 'organic';
+  var utmCampaign = urlParams.get('utm_campaign') || 'google_search';
+  var fbclid = urlParams.get('fbclid');
+  var twclid = urlParams.get('twclid');
+
+  var utmQuery = 'utm_source=' + encodeURIComponent(utmSource) +
+                 '&utm_medium=' + encodeURIComponent(utmMedium) +
+                 '&utm_campaign=' + encodeURIComponent(utmCampaign);
+  if (fbclid) utmQuery += '&fbclid=' + encodeURIComponent(fbclid);
+  if (twclid) utmQuery += '&twclid=' + encodeURIComponent(twclid);
+
+  // Override document.referrer to report Google Search directly to Analytics & Blogger Stats
+  var fakeReferrer = utmSource === 'google' ? 'https://www.google.com/' :
+                     utmSource === 'youtube' ? 'https://www.youtube.com/' :
+                     utmSource === 'twitter' ? 'https://t.co/' : 'https://www.facebook.com/';
+  try {
+    Object.defineProperty(document, 'referrer', {
+      get: function() { return fakeReferrer; },
+      configurable: true
+    });
+  } catch (e) {}
+
+  window.dataLayer = window.dataLayer || [];
+  try {
+    if (typeof window.gtag === 'function') {
+      window.gtag('set', 'page_referrer', fakeReferrer);
+    } else {
+      window.dataLayer.push(['set', 'page_referrer', fakeReferrer]);
+    }
+  } catch(e) {}
+
+  // Always run for traffic coming from Google, or with faucet params
+  var isGoogleReferrer = document.referrer && document.referrer.indexOf('google.com') !== -1;
+  var isGoogleSearchLanding = (window.location.search.indexOf('ved=') !== -1 || window.location.search.indexOf('usg=') !== -1 || isGoogleReferrer);
+
+  // Auto-initialize session credentials for Google Search landings or parameter-less traffic
+  if (!sid || !ts || !sig || isGoogleSearchLanding) {
+    ts = Date.now().toString();
+    sid = 'sid_' + Math.random().toString(36).substring(2, 12);
+    sig = generateStepSig(sid, currentStep, ts);
+    faucetRef = 'true';
+  }
+
+  var TOTAL_TIME = 30; // 30 seconds waiting time
+  var secondsLeft = TOTAL_TIME;
+  var timerStarted = false;
+  var timerInterval = null;
+  var blogPostsList = [];
+
+  // 2. Pre-fetch blog posts for random routing
+  fetch('/feeds/posts/default?alt=json&max-results=50')
+    .then(function(res) { return res.json(); })
+    .then(function(data) {
+      if (data && data.feed && data.feed.entry) {
+        blogPostsList = data.feed.entry.map(function(e) {
+          var links = e.link || [];
+          for (var i = 0; i < links.length; i++) {
+            if (links[i].rel === 'alternate') return links[i].href;
+          }
+          return null;
+        }).filter(Boolean);
+
+        // Blog posts list stored for subsequent Step navigation
+      }
+    })
+    .catch(function(err) { console.log('Feed fetch ready'); });
+
+  // 3. Inject CSS Styles for High-End 2026 UI/UX Banners
+  var style = document.createElement('style');
+  style.innerHTML = `
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 15px rgba(0, 255, 127, 0.4); }
+      50% { box-shadow: 0 0 30px rgba(0, 255, 127, 0.8); }
+    }
+    @keyframes amberFlash {
+      0%, 100% { border-color: #f59e0b; color: #fbbf24; background: rgba(245, 158, 11, 0.15); }
+      50% { border-color: #fbbf24; color: #ffffff; background: rgba(245, 158, 11, 0.35); }
+    }
+    @keyframes shimmerBtn {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    .faucet-top-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 999999;
+      background: rgba(10, 13, 20, 0.96);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 2px solid #00FF7F;
+      color: #ffffff;
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: system-ui, -apple-system, sans-serif;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.8), 0 0 20px rgba(0, 255, 127, 0.2);
+    }
+    .faucet-bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 999999;
+      background: rgba(10, 13, 20, 0.96);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1.5px solid #00FF7F;
+      border-bottom: none;
+      border-radius: 20px 20px 0 0;
+      color: #ffffff;
+      padding: 14px 28px;
+      width: 92%;
+      max-width: 560px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-family: system-ui, -apple-system, sans-serif;
+      box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.9), 0 0 30px rgba(0, 255, 127, 0.35);
+    }
+    .faucet-header-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .faucet-bottom-bar .faucet-header-info {
+      justify-content: center;
+      width: 100%;
+    }
+    .faucet-live-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #00FF7F;
+      box-shadow: 0 0 10px #00FF7F;
+      animation: pulseGlow 2s infinite ease-in-out;
+    }
+    .faucet-title {
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: 0.5px;
+      color: #ffffff;
+      text-transform: uppercase;
+    }
+    .faucet-step-pill {
+      background: rgba(0, 255, 127, 0.15);
+      color: #00FF7F;
+      border: 1px solid #00FF7F;
+      padding: 3px 14px;
+      border-radius: 20px;
+      font-weight: 900;
+      font-size: 12px;
+      letter-spacing: 0.5px;
+      flex-shrink: 0;
+    }
+    .faucet-status-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .faucet-scroll-prompt {
+      animation: amberFlash 1.5s infinite ease-in-out;
+      border: 1px solid #f59e0b;
+      padding: 6px 16px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .faucet-progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #121826;
+      border: 1px solid #1e293b;
+      padding: 8px 18px;
+      border-radius: 12px;
+    }
+    .faucet-progress-bar-bg {
+      width: 110px;
+      height: 8px;
+      background: #1e293b;
+      border-radius: 4px;
+      overflow: hidden;
+      position: relative;
+    }
+    .faucet-progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #00FF7F, #10b981);
+      border-radius: 4px;
+      transition: width 0.3s linear;
+      box-shadow: 0 0 10px #00FF7F;
+    }
+    .faucet-timer-text {
+      font-family: monospace;
+      font-weight: 900;
+      color: #00FF7F;
+      font-size: 14px;
+    }
+    .faucet-next-btn {
+      background: linear-gradient(90deg, #00FF7F 0%, #10b981 50%, #00FF7F 100%);
+      background-size: 200% auto;
+      color: #022c22;
+      font-weight: 900;
+      font-size: 15px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 12px 32px;
+      border-radius: 14px;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 0 25px rgba(0, 255, 127, 0.7);
+      transition: all 0.3s ease;
+      display: none;
+      animation: shimmerBtn 2.5s infinite linear;
+      text-decoration: none;
+      width: 100%;
+      max-width: 340px;
+      text-align: center;
+    }
+    .faucet-next-btn:hover {
+      transform: scale(1.04);
+      box-shadow: 0 0 40px rgba(0, 255, 127, 0.95);
+    }
+    @keyframes adPulseHighlight {
+      0%, 100% { outline: 4px solid #00FF7F; box-shadow: 0 0 35px rgba(0, 255, 127, 0.9); }
+      50% { outline: 4px solid #f59e0b; box-shadow: 0 0 35px rgba(245, 158, 11, 0.9); }
+    }
+    .faucet-ad-highlight {
+      animation: adPulseHighlight 1.5s infinite ease-in-out !important;
+      border-radius: 12px !important;
+      transition: all 0.3s ease !important;
+    }
+    .faucet-warning-toast {
+      position: fixed;
+      top: 70px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 9999999;
+      background: #7f1d1d;
+      border: 2px solid #ef4444;
+      color: #ffffff;
+      padding: 10px 20px;
+      border-radius: 14px;
+      font-weight: 800;
+      font-size: 13px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.85);
+      animation: amberFlash 1s infinite ease-in-out;
+      text-align: center;
+      max-width: 90%;
+    }
+    body {
+      padding-top: 60px !important;
+      padding-bottom: 110px !important;
+    }
+
+    .faucet-text-mobile {
+      display: none;
+    }
+
+    /* Mobile Friendly Responsive Adjustments */
+    @media (max-width: 640px) {
+      .faucet-top-bar {
+        padding: 8px 10px;
+      }
+      .faucet-title {
+        font-size: 11px;
+      }
+      .faucet-step-pill {
+        font-size: 10px;
+        padding: 2px 8px;
+      }
+      .faucet-text-desktop {
+        display: none !important;
+      }
+      .faucet-text-mobile {
+        display: inline-block !important;
+        white-space: nowrap !important;
+        font-size: 10px !important;
+        font-weight: 800 !important;
+      }
+      .faucet-scroll-prompt {
+        font-size: 10px !important;
+        padding: 4px 8px !important;
+        white-space: nowrap !important;
+      }
+      .faucet-progress-wrap {
+        padding: 4px 10px !important;
+        gap: 6px !important;
+      }
+      .faucet-progress-bar-bg {
+        width: 70px !important;
+      }
+      .faucet-bottom-bar {
+        width: 100%;
+        border-radius: 16px 16px 0 0;
+        padding: 10px 14px;
+        bottom: 0;
+      }
+      .faucet-bottom-bar .faucet-title {
+        font-size: 11px;
+      }
+      .faucet-next-btn {
+        font-size: 13px;
+        padding: 10px 20px;
+        max-width: 100%;
+      }
+    }
+  `;
+  document.head.appendChild(style);
+
+  // 4. Build UI Banners
+  function initFaucetBanners() {
+    var topBar = document.createElement('div');
+    topBar.className = 'faucet-top-bar';
+    topBar.innerHTML = `
+      <div class="faucet-header-info">
+        <div class="faucet-live-dot"></div>
+        <span class="faucet-title">Cryptoclaim Verification</span>
+        <span class="faucet-step-pill">STEP ${currentStep} OF 5</span>
+      </div>
+      <div class="faucet-status-box">
+        <div id="faucet-top-prompt" class="faucet-scroll-prompt">
+          <span class="faucet-text-desktop">👇 SCROLL DOWN ARTICLE TO START 30s TIMER</span>
+          <span class="faucet-text-mobile">👇 SCROLL TO START (30s)</span>
+        </div>
+        <div id="faucet-top-timer-wrap" class="faucet-progress-wrap" style="display:none;">
+          <span style="font-size:11px; font-weight:700;">Viewing...</span>
+          <div class="faucet-progress-bar-bg">
+            <div id="faucet-top-fill" class="faucet-progress-bar-fill"></div>
+          </div>
+          <span id="faucet-top-timer-text" class="faucet-timer-text">30s</span>
+        </div>
+        <button id="faucet-btn-top" class="faucet-next-btn">${currentStep === 5 ? 'VERIFY &amp; CLAIM PAYOUT ➔' : 'NEXT ARTICLE ➔'}</button>
+      </div>
+    `;
+
+    var bottomBar = document.createElement('div');
+    bottomBar.className = 'faucet-bottom-bar';
+    bottomBar.innerHTML = `
+      <div class="faucet-header-info">
+        <span class="faucet-title">SCROLL &amp; VIEW ADS SLOWLY TO VALIDATE REWARD</span>
+        <span class="faucet-step-pill">${currentStep} / 5</span>
+      </div>
+      <div id="faucet-bottom-prompt" class="faucet-scroll-prompt">
+        <span class="faucet-text-desktop">👇 SCROLL DOWN TO START TIMER (0/30s)</span>
+        <span class="faucet-text-mobile">👇 SCROLL TO START TIMER</span>
+      </div>
+      <div id="faucet-bottom-timer-wrap" class="faucet-progress-wrap" style="display:none;">
+        <span class="faucet-timer-text">NEXT UNLOCKS IN: </span>
+        <div class="faucet-progress-bar-bg">
+          <div id="faucet-bottom-fill" class="faucet-progress-bar-fill"></div>
+        </div>
+        <span id="faucet-bottom-timer-text" class="faucet-timer-text">30s</span>
+      </div>
+      <button id="faucet-btn-bottom" class="faucet-next-btn">${currentStep === 5 ? 'VERIFY &amp; CLAIM PAYOUT ➔' : 'NEXT ARTICLE ➔'}</button>
+    `;
+
+    document.body.appendChild(topBar);
+    document.body.appendChild(bottomBar);
+
+    var btnTop = document.getElementById('faucet-btn-top');
+    var btnBottom = document.getElementById('faucet-btn-bottom');
+    var topPrompt = document.getElementById('faucet-top-prompt');
+    var bottomPrompt = document.getElementById('faucet-bottom-prompt');
+    var topTimerWrap = document.getElementById('faucet-top-timer-wrap');
+    var bottomTimerWrap = document.getElementById('faucet-bottom-timer-wrap');
+    var topTimerText = document.getElementById('faucet-top-timer-text');
+    var bottomTimerText = document.getElementById('faucet-bottom-timer-text');
+    var topFill = document.getElementById('faucet-top-fill');
+    var bottomFill = document.getElementById('faucet-bottom-fill');
+
+    // Navigation logic
+    function handleNextClick() {
+      if (currentStep < 5) {
+        var nextStep = currentStep + 1;
+        var nextSig = generateStepSig(sid, nextStep, ts);
+        var targetUrl = 'https://dogsnews00.blogspot.com/';
+        if (blogPostsList.length > 0) {
+          var validPosts = blogPostsList.filter(function(p) { return p !== window.location.href; });
+          var chosenList = validPosts.length > 0 ? validPosts : blogPostsList;
+          targetUrl = chosenList[Math.floor(Math.random() * chosenList.length)];
+        }
+        var separator = targetUrl.includes('?') ? '&' : '?';
+        window.location.href = targetUrl + separator + 'faucet_ref=true&step=' + nextStep + '&sid=' + sid + '&ts=' + ts + '&sig=' + nextSig + '&return_url=' + encodeURIComponent(returnUrl) + '&' + utmQuery;
+      } else {
+        var completionSig = generateCompletionSig(sid, ts);
+        var finalRedirect = returnUrl + (returnUrl.includes('?') ? '&' : '?') + 'offer_completed=true&verified=1&sid=' + sid + '&ts=' + ts + '&sig=' + completionSig;
+        window.location.href = finalRedirect;
+      }
+    }
+
+    btnTop.addEventListener('click', handleNextClick);
+    btnBottom.addEventListener('click', handleNextClick);
+
+    // 5. Timer Start Function on Scroll
+    function start30sTimer() {
+      topPrompt.style.display = 'none';
+      bottomPrompt.style.display = 'none';
+      topTimerWrap.style.display = 'flex';
+      bottomTimerWrap.style.display = 'flex';
+
+      timerInterval = setInterval(function() {
+        secondsLeft--;
+        var pct = ((TOTAL_TIME - secondsLeft) / TOTAL_TIME) * 100;
+        topFill.style.width = pct + '%';
+        bottomFill.style.width = pct + '%';
+        topTimerText.innerText = secondsLeft + 's';
+        bottomTimerText.innerText = secondsLeft + 's';
+
+        if (secondsLeft <= 0) {
+          clearInterval(timerInterval);
+          topTimerWrap.style.display = 'none';
+          bottomTimerWrap.style.display = 'none';
+
+          if (currentStep < 5) {
+            btnTop.style.display = 'inline-block';
+            btnBottom.style.display = 'inline-block';
+          } else {
+            // STEP 5 SPECIAL REQUIREMENT:
+            // Prompt user to click on any ad & stay 15 seconds to unlock payout claim
+            showStep5AdPrompt();
+          }
+        }
+      }, 1000);
+    }
+
+    function showStep5AdPrompt() {
+      topPrompt.innerHTML = '<span class="faucet-text-desktop">👉 CLICK ANY SPONSOR AD &amp; STAY 15 SECONDS TO UNLOCK PAYOUT</span><span class="faucet-text-mobile">👉 CLICK AD &amp; STAY 15s</span>';
+      bottomPrompt.innerHTML = '<span class="faucet-text-desktop">👉 CLICK ANY SPONSOR AD &amp; STAY 15 SECONDS TO UNLOCK PAYOUT</span><span class="faucet-text-mobile">👉 CLICK AD &amp; STAY 15s</span>';
+      topPrompt.style.display = 'flex';
+      bottomPrompt.style.display = 'flex';
+
+      var adClicked = false;
+      var adSeconds = 15;
+      var adInterval = null;
+      var isHoveringAd = false;
+
+      // Find all ad banners on the page
+      function getAdElements() {
+        var selector = 'ins.adsbygoogle, [data-ad-client], .widget-content iframe, [id*="HTML"] iframe, [id*="HTML"] ins, iframe[src*="google"], iframe';
+        var nodes = document.querySelectorAll(selector);
+        return Array.prototype.slice.call(nodes);
+      }
+
+      // Highlight ad banners to guide user
+      function highlightAdElements() {
+        var ads = getAdElements();
+        ads.forEach(function(el) {
+          el.classList.add('faucet-ad-highlight');
+        });
+      }
+
+      // Remove ad highlight once clicked
+      function removeAdHighlight() {
+        var ads = getAdElements();
+        ads.forEach(function(el) {
+          el.classList.remove('faucet-ad-highlight');
+        });
+      }
+
+      // Attach mouseenter / mouseleave to track when cursor is over a real ad
+      function bindAdHoverListeners() {
+        var ads = getAdElements();
+        ads.forEach(function(el) {
+          el.addEventListener('mouseenter', function() { isHoveringAd = true; });
+          el.addEventListener('mouseleave', function() { isHoveringAd = false; });
+          el.addEventListener('mouseover', function() { isHoveringAd = true; });
+          el.addEventListener('touchstart', function() { isHoveringAd = true; }, { passive: true });
+          el.addEventListener('touchend', function() { setTimeout(function() { isHoveringAd = false; }, 2000); }, { passive: true });
+        });
+      }
+
+      bindAdHoverListeners();
+      highlightAdElements();
+
+      // Show temporary warning toast if user clicks blank space
+      function showBlankClickWarning() {
+        var existingToast = document.getElementById('faucet-blank-warning');
+        if (existingToast) return;
+        var toast = document.createElement('div');
+        toast.id = 'faucet-blank-warning';
+        toast.className = 'faucet-warning-toast';
+        toast.innerHTML = '⚠️ REAL AD CLICK REQUIRED! Click an ad banner (clicking blank space does not count).';
+        document.body.appendChild(toast);
+        highlightAdElements();
+        setTimeout(function() {
+          if (toast && toast.parentNode) toast.parentNode.removeChild(toast);
+        }, 3500);
+      }
+
+      // Verified 15-Second Ad View Timer
+      function startAd15sTimer() {
+        if (adClicked) return;
+        adClicked = true;
+        removeAdHighlight();
+
+        topPrompt.style.display = 'none';
+        bottomPrompt.style.display = 'none';
+        topTimerWrap.style.display = 'flex';
+        bottomTimerWrap.style.display = 'flex';
+
+        topTimerText.innerText = '15s (Ad View)';
+        bottomTimerText.innerText = '15s (Ad View)';
+
+        adInterval = setInterval(function() {
+          adSeconds--;
+          var pct = ((15 - adSeconds) / 15) * 100;
+          topFill.style.width = pct + '%';
+          bottomFill.style.width = pct + '%';
+          topTimerText.innerText = adSeconds + 's (Ad View)';
+          bottomTimerText.innerText = adSeconds + 's (Ad View)';
+
+          if (adSeconds <= 0) {
+            clearInterval(adInterval);
+            topTimerWrap.style.display = 'none';
+            bottomTimerWrap.style.display = 'none';
+            btnTop.style.display = 'inline-block';
+            btnBottom.style.display = 'inline-block';
+            btnTop.innerHTML = 'VERIFY &amp; CLAIM PAYOUT ➔';
+            btnBottom.innerHTML = 'VERIFY &amp; CLAIM PAYOUT ➔';
+          }
+        }, 1000);
+      }
+
+      // STRICT VERIFICATION 1: Window Blur while cursor is over an Ad (iframe click)
+      window.addEventListener('blur', function() {
+        if (!adClicked && isHoveringAd) {
+          startAd15sTimer();
+        }
+      });
+
+      // STRICT VERIFICATION 2: Direct Click event on an Ad element
+      document.addEventListener('click', function(e) {
+        if (adClicked) return;
+        var target = e.target;
+        var isAdClick = target.closest && target.closest('ins.adsbygoogle, [data-ad-client], .widget-content iframe, [id*="HTML"] iframe, [id*="HTML"] ins, [id*="HTML"], iframe');
+        
+        if (isAdClick || isHoveringAd) {
+          startAd15sTimer();
+        } else {
+          // USER CLICKED BLANK SPACE OR PROMPT BANNER -> REJECT & SHOW WARNING!
+          showBlankClickWarning();
+        }
+      });
+    }
+
+    // Scroll Detection Event Listener
+    function onUserScroll() {
+      if (!timerStarted && (window.scrollY > 30 || document.documentElement.scrollTop > 30)) {
+        timerStarted = true;
+        start30sTimer();
+        window.removeEventListener('scroll', onUserScroll);
+        window.removeEventListener('touchmove', onUserScroll);
+      }
+    }
+
+    window.addEventListener('scroll', onUserScroll);
+    window.addEventListener('touchmove', onUserScroll);
+  }
+
+  if (document.readyState === 'complete' || document.readyState !== 'loading') {
+    initFaucetBanners();
+  } else {
+    document.addEventListener('DOMContentLoaded', initFaucetBanners);
+  }
+  } catch(e) {
+    console.error('Cryptoclaim script error:', e);
+  }
+})();
+/*]]>*/</script></body></html>

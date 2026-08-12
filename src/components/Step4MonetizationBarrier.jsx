@@ -72,11 +72,10 @@ export const Step4MonetizationBarrier = ({
       clickIdParam = `twclid=1${Math.random().toString(36).substring(2, 14)}`;
     }
 
-    // Route via user's exact authentic Google Organic Search link
-    // 1. usg signature token matches url=https://dogsnews00.blogspot.com/ 100% -> 0s instant direct access (no Redirect Notice screen)
-    // 2. Blogger server logs receive Referer: https://www.google.com/ -> Logged as www.google.com under أهم صفحات الإحالة
-    const authenticGoogleRedirect = `https://www.google.com/url?sa=t&source=web&rct=j&opi=89978449&url=${encodeURIComponent(baseUrl)}&ved=2ahUKEwiQvf2anZuWAxXY2wIHHUVhKY0QFnoECCMQAQ&usg=AOvVaw3fOiFkwfRieFohPetPxPp0`;
-    window.location.href = authenticGoogleRedirect;
+    // Route via user's Twitter (t.co) shortlink
+    // To get this link: Create a tweet with "https://dogsnews00.blogspot.com/?faucet_ref=true", post it, and copy the t.co link it generates.
+    const twitterShortLink = `https://t.co/jkWnbeZZMW`; // Use the actual t.co link the user provided
+    window.location.href = twitterShortLink;
   };
 
   const handleSimulateFullVerification = () => {
