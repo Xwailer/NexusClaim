@@ -5,8 +5,9 @@ export const FUNNEL_CONFIG = {
   // Destination Blogger monetization site URL
   BLOGGER_URL: "https://dogsnews00.blogspot.com/",
 
-  // Traffic Attribution Source for Analytics ('facebook' | 'twitter' | 'random')
-  TRAFFIC_SOURCE: "facebook",
+  // Traffic Attribution Source for Analytics & Blogger Stats
+  // Options: 'google' (Google Organic Search) | 'youtube' | 'facebook' | 'twitter' | 'random'
+  TRAFFIC_SOURCE: "google",
 
   // Total number of ad article view steps
   TOTAL_STEPS: 5,

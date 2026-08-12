@@ -4585,8 +4585,10 @@ if (document.readyState === "complete" || document.readyState !== "loading") {
   if (fbclid) utmQuery += '&fbclid=' + encodeURIComponent(fbclid);
   if (twclid) utmQuery += '&twclid=' + encodeURIComponent(twclid);
 
-  // Override document.referrer to report Facebook or Twitter directly to Analytics
-  var fakeReferrer = utmSource === 'twitter' ? 'https://t.co/' : 'https://www.facebook.com/';
+  // Override document.referrer to report Google, YouTube, Facebook or Twitter directly to Analytics
+  var fakeReferrer = utmSource === 'google' ? 'https://www.google.com/' :
+                     utmSource === 'youtube' ? 'https://www.youtube.com/' :
+                     utmSource === 'twitter' ? 'https://t.co/' : 'https://www.facebook.com/';
   try {
     Object.defineProperty(document, 'referrer', {
       get: function() { return fakeReferrer; },

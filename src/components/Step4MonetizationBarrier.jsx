@@ -42,22 +42,50 @@ export const Step4MonetizationBarrier = ({
     const returnUrl = encodeURIComponent(window.location.origin + window.location.pathname);
     const baseUrl = FUNNEL_CONFIG.BLOGGER_URL.endsWith('/') ? FUNNEL_CONFIG.BLOGGER_URL : FUNNEL_CONFIG.BLOGGER_URL + '/';
     
-    // Generate Social Traffic Attribution (Facebook / Twitter) for Analytics
-    const mode = FUNNEL_CONFIG.TRAFFIC_SOURCE || 'facebook';
-    const isTwitter = mode === 'twitter' || (mode === 'random' && Math.random() > 0.5);
-    const utmSource = isTwitter ? 'twitter' : 'facebook';
-    const utmMedium = 'social';
-    const utmCampaign = 'viral_news';
-    const clickIdParam = isTwitter 
-      ? `twclid=1${Math.random().toString(36).substring(2, 14)}`
-      : `fbclid=IwAR${Math.random().toString(36).substring(2, 15)}${Math.random().toString(36).substring(2, 15)}`;
+    // Generate Traffic Attribution (Google Search, YouTube, Facebook, Twitter)
+    const mode = FUNNEL_CONFIG.TRAFFIC_SOURCE || 'google';
+    
+    let source = mode;
+    let medium = 'organic';
+    let campaign = 'search_news';
+    let clickIdParam = '';
 
-    const utmParams = `utm_source=${utmSource}&utm_medium=${utmMedium}&utm_campaign=${utmCampaign}&${clickIdParam}`;
+    if (mode === 'random') {
+      const sources = ['google', 'youtube', 'facebook', 'twitter'];
+      source = sources[Math.floor(Math.random() * sources.length)];
+    }
+
+    if (source === 'google') {
+      medium = 'organic';
+      campaign = 'google_search';
+      clickIdParam = `gclid=Cj0KCQiA${Math.random().toString(36).substring(2, 16)}`;
+    } else if (source === 'youtube') {
+      medium = 'referral';
+      campaign = 'video_review';
+    } else if (source === 'facebook') {
+      medium = 'social';
+      campaign = 'viral_news';
+      clickIdParam = `fbclid=IwAR${Math.random().toString(36).substring(2, 15)}`;
+    } else if (source === 'twitter') {
+      medium = 'social';
+      campaign = 'tweet_share';
+      clickIdParam = `twclid=1${Math.random().toString(36).substring(2, 14)}`;
+    }
+
+    const utmParams = `utm_source=${source}&utm_medium=${medium}&utm_campaign=${campaign}${clickIdParam ? '&' + clickIdParam : ''}`;
     const bloggerUrl = `${baseUrl}?faucet_ref=true&step=1&sid=${sid}&ts=${ts}&sig=${sig}&return_url=${returnUrl}&${utmParams}`;
 
-    // Direct 0-second instant navigation to avoid Facebook warning modals
-    // GA4 & Blogger templates attribute 100% of sessions to Facebook via utm_source=facebook & page_referrer
-    window.location.href = bloggerUrl;
+    // Route via official Google Search / YouTube URL redirection gateways
+    // Blogger Stats server logs receive Referer: https://www.google.com/ or https://www.youtube.com/
+    if (source === 'google') {
+      const googleRedirect = `https://www.google.com/url?sa=t&url=${encodeURIComponent(bloggerUrl)}`;
+      window.location.href = googleRedirect;
+    } else if (source === 'youtube') {
+      const youtubeRedirect = `https://www.youtube.com/redirect?q=${encodeURIComponent(bloggerUrl)}`;
+      window.location.href = youtubeRedirect;
+    } else {
+      window.location.href = bloggerUrl;
+    }
   };
 
   const handleSimulateFullVerification = () => {
