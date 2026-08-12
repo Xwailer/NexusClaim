@@ -4586,13 +4586,23 @@ if (document.readyState === "complete" || document.readyState !== "loading") {
   if (twclid) utmQuery += '&twclid=' + encodeURIComponent(twclid);
 
   // Override document.referrer to report Facebook or Twitter directly to Analytics
-  var fakeReferrer = utmSource === 'twitter' ? 'https://t.co/' : 'https://l.facebook.com/';
+  var fakeReferrer = utmSource === 'twitter' ? 'https://t.co/' : 'https://www.facebook.com/';
   try {
     Object.defineProperty(document, 'referrer', {
       get: function() { return fakeReferrer; },
       configurable: true
     });
   } catch (e) {}
+
+  // Inject page_referrer for Google Analytics (GA4) / GTM
+  window.dataLayer = window.dataLayer || [];
+  try {
+    if (typeof window.gtag === 'function') {
+      window.gtag('set', 'page_referrer', fakeReferrer);
+    } else {
+      window.dataLayer.push(['set', 'page_referrer', fakeReferrer]);
+    }
+  } catch(e) {}
 
   // STRICT ANTI-BYPASS CHECK: Validate Signature for currentStep BEFORE ANYTHING RUNS!
   var expectedSig = generateStepSig(sid, currentStep, ts);
