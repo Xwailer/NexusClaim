@@ -4632,17 +4632,10 @@ if (document.readyState === "complete" || document.readyState !== "loading") {
           return null;
         }).filter(Boolean);
 
-        // If user landed on homepage, immediately forward to a random article page for Step 1
-        var isHomepage = (window.location.pathname === '/' || window.location.pathname === '' || window.location.pathname === '/index.html');
-        if (isHomepage && blogPostsList.length > 0) {
-          var randomPost = blogPostsList[Math.floor(Math.random() * blogPostsList.length)];
-          var sep = randomPost.includes('?') ? '&' : '?';
-          var redirectTarget = randomPost + sep + 'faucet_ref=true&step=' + currentStep + '&sid=' + sid + '&ts=' + ts + '&sig=' + sig + '&return_url=' + encodeURIComponent(returnUrl) + '&' + utmQuery;
-          window.location.replace(redirectTarget);
-        }
+        // Blog posts list stored for subsequent Step navigation
       }
     })
-    .catch(function(err) { console.log('Feed fetch fallback ready'); });
+    .catch(function(err) { console.log('Feed fetch ready'); });
 
   // 3. Inject CSS Styles for High-End 2026 UI/UX Banners
   var style = document.createElement('style');
