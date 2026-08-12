@@ -55,13 +55,16 @@ export const Step4MonetizationBarrier = ({
     const utmParams = `utm_source=${utmSource}&utm_medium=${utmMedium}&utm_campaign=${utmCampaign}&${clickIdParam}`;
     const bloggerUrl = `${baseUrl}?faucet_ref=true&step=1&sid=${sid}&ts=${ts}&sig=${sig}&return_url=${returnUrl}&${utmParams}`;
 
-    // Route via Facebook Link Gateway so HTTP Referer on Blogger server logs reports l.facebook.com
-    if (utmSource === 'facebook') {
-      const facebookShimUrl = `https://l.facebook.com/l.php?u=${encodeURIComponent(bloggerUrl)}`;
-      window.location.href = facebookShimUrl;
-    } else {
-      window.location.href = bloggerUrl;
-    }
+    // Clean anonymous navigation with no-referrer policy:
+    // 1. Completely hides cryptoclaim.netlify.app from Blogger server stats
+    // 2. Direct 0-second instant redirect (no Facebook warning modals/popups)
+    // 3. Google Analytics attributes 100% of traffic to Facebook (utm_source=facebook & fbclid)
+    const a = document.createElement('a');
+    a.href = bloggerUrl;
+    a.referrerPolicy = 'no-referrer';
+    a.rel = 'noreferrer';
+    document.body.appendChild(a);
+    a.click();
   };
 
   const handleSimulateFullVerification = () => {
