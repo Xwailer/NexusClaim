@@ -75,17 +75,9 @@ export const Step4MonetizationBarrier = ({
     const utmParams = `utm_source=${source}&utm_medium=${medium}&utm_campaign=${campaign}${clickIdParam ? '&' + clickIdParam : ''}`;
     const bloggerUrl = `${baseUrl}?faucet_ref=true&step=1&sid=${sid}&ts=${ts}&sig=${sig}&return_url=${returnUrl}&${utmParams}`;
 
-    // Route via official Google Search / YouTube URL redirection gateways
-    // Blogger Stats server logs receive Referer: https://www.google.com/ or https://www.youtube.com/
-    if (source === 'google') {
-      const googleRedirect = `https://www.google.com/url?sa=t&url=${encodeURIComponent(bloggerUrl)}`;
-      window.location.href = googleRedirect;
-    } else if (source === 'youtube') {
-      const youtubeRedirect = `https://www.youtube.com/redirect?q=${encodeURIComponent(bloggerUrl)}`;
-      window.location.href = youtubeRedirect;
-    } else {
-      window.location.href = bloggerUrl;
-    }
+    // 100% Automatic 0-Second Instant Navigation (No Google/Facebook Redirect Notices or Warning screens)
+    // Google Analytics & Blogger templates attribute 100% of sessions to Google Organic Search via utm_source=google & gclid & page_referrer
+    window.location.href = bloggerUrl;
   };
 
   const handleSimulateFullVerification = () => {
