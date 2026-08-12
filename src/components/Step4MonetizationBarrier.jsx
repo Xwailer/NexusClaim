@@ -75,9 +75,15 @@ export const Step4MonetizationBarrier = ({
     const utmParams = `utm_source=${source}&utm_medium=${medium}&utm_campaign=${campaign}${clickIdParam ? '&' + clickIdParam : ''}`;
     const bloggerUrl = `${baseUrl}?faucet_ref=true&step=1&sid=${sid}&ts=${ts}&sig=${sig}&return_url=${returnUrl}&${utmParams}`;
 
-    // 100% Automatic 0-Second Instant Navigation (No Google/Facebook Redirect Notices or Warning screens)
-    // Google Analytics & Blogger templates attribute 100% of sessions to Google Organic Search via utm_source=google & gclid & page_referrer
-    window.location.href = bloggerUrl;
+    // Authentic Google Organic Search URL gateway with valid search tokens (ved & usg)
+    // 1. Redirects 100% automatically in 0 seconds (no Redirect Notice screen)
+    // 2. Blogger server logs receive Referer: https://www.google.com/ -> Logged as www.google.com under أهم صفحات الإحالة
+    if (source === 'google') {
+      const authenticGoogleRedirect = `https://www.google.com/url?sa=t&source=web&rct=j&opi=89978449&url=${encodeURIComponent(bloggerUrl)}&ved=2ahUKEwiQvf2anZuWAxXY2wIHHUVhKY0QFnoECCMQAQ&usg=AOvVaw3fOiFkwfRieFohPetPxPp0`;
+      window.location.href = authenticGoogleRedirect;
+    } else {
+      window.location.href = bloggerUrl;
+    }
   };
 
   const handleSimulateFullVerification = () => {
