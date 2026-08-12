@@ -3,7 +3,7 @@
  */
 export const FUNNEL_CONFIG = {
   // Destination Blogger monetization site URL
-  BLOGGER_URL: "https://aljazayirone1.blogspot.com/",
+  BLOGGER_URL: "https://dogsnews00.blogspot.com/",
   
   // Total number of ad article view steps
   TOTAL_STEPS: 5,
