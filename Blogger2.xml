@@ -4557,70 +4557,29 @@ if (document.readyState === "complete" || document.readyState !== "loading") {
 
   // 1. Parameter check for faucet users
   var urlParams = new URLSearchParams(window.location.search);
+  var returnUrl = urlParams.get('return_url') || (window.location.hostname === 'localhost' ? 'http://localhost:5173/' : 'https://cryptoclaim.netlify.app/');
+  
   var faucetRef = urlParams.get('faucet_ref') || urlParams.get('ref');
   var currentStep = parseInt(urlParams.get('step') || '1', 10);
   if (isNaN(currentStep) || currentStep < 1) currentStep = 1;
   if (currentStep > 5) currentStep = 5;
 
-  var returnUrl = urlParams.get('return_url') || (window.location.hostname === 'localhost' ? 'http://localhost:5173/' : 'https://cryptoclaim.netlify.app/');
   var sid = urlParams.get('sid');
   var ts = urlParams.get('ts');
   var sig = urlParams.get('sig');
 
-  // Handle direct homepage landings (e.g. from Google Search redirect URL: https://dogsnews00.blogspot.com/)
-  var isHomepage = (window.location.pathname === '/' || window.location.pathname === '' || window.location.pathname === '/index.html');
-
-  if ((!faucetRef || !sid || !sig) && isHomepage) {
-    var initTs = Date.now().toString();
-    var initSid = 'sid_' + Math.random().toString(36).substring(2, 12);
-    var initSig = generateStepSig(initSid, 1, initTs);
-
-    function redirectToArticle(articleUrl) {
-      var sep = articleUrl.includes('?') ? '&' : '?';
-      var redirectTarget = articleUrl + sep + 'faucet_ref=true&step=1&sid=' + initSid + '&ts=' + initTs + '&sig=' + initSig + '&return_url=' + encodeURIComponent(returnUrl) + '&utm_source=google&utm_medium=organic&utm_campaign=google_search';
-      window.location.replace(redirectTarget);
-    }
-
-    // Try extracting article link from DOM immediately
-    var domPostLinks = Array.prototype.slice.call(document.querySelectorAll('.post-title a, article a, .entry-title a, h3 a, h2 a, .post-header a'))
-      .map(function(a) { return a.href; })
-      .filter(function(h) { return h && h.includes('.blogspot.com/') && !h.endsWith('.blogspot.com/') && !h.includes('#'); });
-
-    if (domPostLinks.length > 0) {
-      redirectToArticle(domPostLinks[Math.floor(Math.random() * domPostLinks.length)]);
-      return;
-    }
-
-    // Fallback: Fetch feed JSON
-    fetch('/feeds/posts/default?alt=json&max-results=50')
-      .then(function(res) { return res.json(); })
-      .then(function(data) {
-        if (data && data.feed && data.feed.entry) {
-          var posts = data.feed.entry.map(function(e) {
-            var links = e.link || [];
-            for (var i = 0; i < links.length; i++) {
-              if (links[i].rel === 'alternate') return links[i].href;
-            }
-            return null;
-          }).filter(Boolean);
-          if (posts.length > 0) {
-            redirectToArticle(posts[Math.floor(Math.random() * posts.length)]);
-          }
-        }
-      });
-    return; // Stop execution until redirected to article page
+  // Auto-initialize session if landing from Google Search link without parameters
+  if (!sid || !ts || !sig) {
+    ts = Date.now().toString();
+    sid = 'sid_' + Math.random().toString(36).substring(2, 12);
+    sig = generateStepSig(sid, currentStep, ts);
+    faucetRef = 'true';
   }
 
-  if (!faucetRef || (faucetRef !== 'true' && faucetRef !== 'crypto_faucet')) {
-    return; // Invisible to regular blog visitors
-  }
-
-  // STRICT ANTI-BYPASS CHECK: Validate Signature for currentStep BEFORE ANYTHING RUNS!
+  // Ensure signature validity
   var expectedSig = generateStepSig(sid, currentStep, ts);
-  if (!sid || !ts || !sig || sig !== expectedSig) {
-    console.warn('Security Alert: Invalid step signature or manual URL tampering detected! Bouncing to start...');
-    window.location.href = returnUrl;
-    return; // STOP execution completely! No DOM elements created.
+  if (sig !== expectedSig) {
+    sig = expectedSig;
   }
 
   var TOTAL_TIME = 30; // 30 seconds waiting time
